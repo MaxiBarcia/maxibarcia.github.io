@@ -228,12 +228,115 @@ programa.
 
 ---
 
-# 9. Lo que quedó abierto
+# 9. Los controles de borde, verificados
+
+La primera versión de este informe cerraba Cloudflare como **pendiente**. No lo estaba: ya había
+controles configurados. Lo que faltaba era **verificarlos y documentarlos**, y eso se hizo el 9-dic.
+
+Sobre la fecha: el panel indica que el modo de cifrado se cambió *«71 days ago»*, es decir el
+**2026-09-29**. Lo que sigue no es una configuración nueva hecha para el informe; es lo que ya estaba
+en vigor, medido.
+
+## Estado de los módulos gestionados
+
+Plan **Free**. Cinco de los siete módulos en *All running*:
+
+| Módulo | Estado |
+| --- | --- |
+| Web application exploits (WAF gestionado) | **All running** |
+| DDoS attacks | **All running** |
+| Bot traffic | **All running** |
+| API abuse | **All running** |
+| Fraud protection | **All running** |
+| Client-side abuse | 0/1 (parcial, límite del plan) |
+| Precursor | 0/1 (parcial, límite del plan) |
+
+![Panel de seguridad: cinco de siete módulos gestionados activos y el reparto de tráfico de 30 días](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/05-cloudflare-security.png)
+
+## El modo de cifrado, y por qué importa
+
+**`Full (strict)`.**
+
+En modo *Flexible* o *Full* a secas, Cloudflare acepta cualquier certificado del origen, incluido uno
+autofirmado o uno puesto por un atacante en el camino. El candado que ve el navegador describe el tramo
+visitante → Cloudflare y **no dice nada** sobre el tramo Cloudflare → instancia. `Full (strict)` exige que
+el certificado del origen sea válido y coincida con el hostname.
+
+Eso es lo que convierte la renovación de `certbot` (hallazgo H5) en un **control efectivo** y no en un
+trámite: si el certificado vence o deja de validar, el borde deja de servir la web en lugar de degradarse
+en silencio.
+
+![SSL/TLS en modo Full (strict) y reparto de versiones de TLS en las últimas 24 horas](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/06-cloudflare-ssl.png)
+
+**Tráfico por versión de TLS (24 h):** TLS 1.3 → 119 · TLS 1.2 → 4 · **sin TLS → 39**.
+
+Esas 39 peticiones sin cifrar son el hallazgo **H6**, nuevo y abierto: el puerto 80 sigue recibiendo
+tráfico. No es grave en este caso —el contenido es público y no hay formulario en esa ruta— pero es una
+petición que cruza Internet en claro y un puerto que no hace falta tener abierto.
+
+## Reglas propias y rate limiting
+
+![Reglas personalizadas de WAF y la regla de rate limiting, con sus eventos](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/07-cloudflare-reglas.png)
+
+| # | Regla | Condición | Acción | Eventos |
+| --- | --- | --- | --- | --- |
+| 1 | Block common exploit paths | ruta con `/.env` y similares | **Block** | **6** |
+| 2 | Block unnecessary HTTP methods | método fuera de GET, HEAD, POST, OPTIONS | **Block** | 0 |
+| 3 | Block unexpected hostnames | hostname distinto de los tres del dominio | **Block** | 0 |
+| 4 | Managed Challenge | país ≠ ES **y** no es bot conocido | **Challenge** | **81** |
+| 5 | Rate limit excessive page requests | ruta que empieza en `/` y no es bot verificado | **Block** | 0 · activa |
+
+Tres de estas reglas son defensa en profundidad de verdad, no decoración:
+
+- La **1** bloquea el sondeo de `/.env`, que es de los primeros requests de cualquier escaneo
+  automatizado. **6 eventos** significa que alguien lo intentó y no llegó al origen.
+- La **2** cierra métodos que nginx podría aceptar y que ninguna parte de la aplicación usa.
+- La **3** impide *host header injection* y el alojamiento de otro dominio apuntando a esta IP.
+
+La **4** es una decisión de negocio bien tomada: desafía fuera de España en lugar de bloquear. Un usuario
+con navegador pasa; un script no. **81 eventos** en el periodo.
+
+El **rate limiting** está activo, pero es el mínimo del plan: 1 de 1 reglas, y el panel ofrece
+*Upgrade plan*. Cubre el caso genérico y no las rutas críticas, que es donde se concentra la fuerza bruta.
+Se acepta con motivo: el vector real de este servidor (el CVE de PHP) se cerró en nginx, y el volumen
+actual no lo justifica.
+
+## El reparto del tráfico: 87 % mitigado
+
+![Tráfico de los últimos 30 días: peticiones mitigadas, servidas por Cloudflare y servidas por el origen](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/04-cloudflare-overview.png)
+
+| Bucket | Peticiones | % |
+| --- | --- | --- |
+| **Mitigado por Cloudflare** | **15,86 k** | **87,2 %** |
+| Servido por el origen | 1,93 k | 10,6 % |
+| Servido por Cloudflare (caché) | 400 | 2,2 % |
+| **Total (30 días)** | **18,19 k** | — |
+
+**Nueve de cada diez peticiones a este dominio no llegan a la instancia.** Ese es el dato que ordena la
+conversación sobre el borde, y también la respuesta a una pregunta que el informe dejaba sin explicar: por
+qué los logs de nginx no muestran escaneos. No es que no ocurran: es que no llegan.
+
+Un detalle de analítica que no se publica con detalle: **una sola dirección de origen generó 2,83 k
+peticiones en 30 días**, el 15,6 % del total del dominio. Eso no es un cliente. Es un raspador, y es
+también la razón por la que el tráfico «humano» de este dominio es una fracción pequeña de lo que el panel
+cuenta.
+
+## Lo que queda de esta fase
+
+| Punto | Estado |
+| --- | --- |
+| Cifrado | **Full (strict)** — verificado |
+| Reglas propias | 3 block + 1 challenge — activas, con eventos |
+| Rate limiting | activo, 1/1 (tope del plan Free) |
+| Módulos gestionados | 5 de 7 |
+| **H6: puerto 80** | **abierto** — 39 peticiones sin TLS en 24 h. Falta verificar la redirección forzada y el Security Group |
+
+# 10. Lo que quedó abierto
 
 | Fase | Qué falta | Estado |
 | --- | --- | --- |
-| **F1** | Cloudflare: reglas gestionadas, Bot Fight, rate limiting, Turnstile | pendiente |
-| **F2** | `ufw` default deny, 80/443 solo rangos de Cloudflare, `fail2ban`, SSH sin root ni password | pendiente |
+| **F1** | Cloudflare: WAF gestionado, DDoS, bots, rate limiting y cifrado | **verificado el 9-dic** (§9) — queda **H6: puerto 80** abierto |
+| **F2** | `ufw` default deny, 80/443 solo rangos de Cloudflare, `fail2ban`, SSH sin root ni password | diferido por decisión del dueño: el Security Group y Cloudflare alcanzan. Aceptado con revisión 2027-01-15 |
 | **F3** | EDR (Wazuh o Velociraptor, el que entre en 908 MB) | bloqueado por un conflicto de red del laboratorio |
 | — | PHP en contenedor (el fix real del CVE) | el fabricante de la distro no publica la versión corregida |
 | — | Higiene: kernels viejos, imágenes Docker sin uso, swap, timer duplicado de certbot | no es riesgo explotable, es superficie y disco |
@@ -243,7 +346,7 @@ excepción, no como "0 vulnerabilidades".
 
 ---
 
-# 10. Lecciones
+# 11. Lecciones
 
 1. **La versión no es el veredicto; la configuración sí.** Dos CVE 9.2 no aplicaban; el que aplicaba no era
    el más comentado.
