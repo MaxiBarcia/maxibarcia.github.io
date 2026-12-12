@@ -145,10 +145,16 @@ de configuración—. El detalle está en el registro privado del caso.
 | Subida de archivos | activa en la aplicación | eliminada y bloqueada en nginx | `GET` 200, `multipart` 415 |
 | Análisis estático | 4 hallazgos *blocking* | **4 de 4 falsos positivos** | lectura del código y prueba funcional |
 
+![Subida bloqueada: regla de `multipart/form-data` en el servidor web, pool sin subidas y pruebas de respuesta 200 / 415](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/03-mitigacion.jpeg)
+
 El hallazgo H4 es el que más enseña sobre el programa, no sobre la jornada: había **10 kernels instalados, 8
 nunca activados y 2 arranques** en toda la vida de la máquina. La máquina aplicaba parches todos los días y, al
 mismo tiempo, llevaba cuatro meses ejecutando un kernel de junio. `unattended-upgrades` informaba «no hay
 paquetes que actualizar» y era cierto: no había nada **pendiente**; el problema era **activar** lo instalado.
+
+![Inventario del 8-dic: versión instalada contra versión en ejecución, kernels instalados y arranques registrados](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/02-inventario.jpeg)
+
+![Análisis estático: 46 archivos y 244 reglas ejecutadas; los cuatro hallazgos se revisaron uno a uno](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/01-sast.jpeg)
 
 # 5. Cuatro jornadas, cuatro estados
 
@@ -205,7 +211,7 @@ bloqueos y desafíos superados por usuarios legítimos en el mismo número. Un o
 peticiones admite varias explicaciones —raspador, monitor de disponibilidad, CDN intermedio, salida NAT
 compartida— y queda como indicio, no como hallazgo.
 
-![Embudo de 30 días: peticiones recibidas, no servidas por el origen y servidas por el origen](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/fig-02-trafico.png)
+![Panel de tráfico del dominio en la vista de 24 h. Las cifras de 30 días del párrafo anterior salen de la misma consola, en la ventana ampliada](/assets/img/SOC/gestion-vulnerabilidades-aws-08-12-26/04-cloudflare-overview.png)
 
 # 8. Livepatch: el control preventivo
 
@@ -279,5 +285,6 @@ systemctl --failed --no-pager --no-legend
 **Límites de esta publicación.** El bloqueo de subida actúa sobre el encabezado
 `Content-Type: multipart/form-data` literal; no se probaron variantes de codificación —mayúsculas mixtas,
 parámetros añadidos, encabezado duplicado— ni otros puntos de entrada de PHP. Se afirma «vía conocida
-bloqueada», no «vector cerrado». El dominio, la instancia y la red se describen en abstracto; las tres figuras
-son propias y no reproducen capturas de la consola del proveedor.
+bloqueada», no «vector cerrado». El dominio, la instancia y la red se describen en abstracto. Las seis imágenes
+son de dos tipos: dos figuras propias —el mapa de capas y la línea de tiempo— y cuatro capturas de consola. En
+las capturas, dominio, cuenta, rutas, versiones y nombres de release están tapados con barras negras.
