@@ -45,7 +45,7 @@ image:
 |---|---|
 | ID del caso | `SOC-20261116-001` |
 | Analista | L1 (ejercicio del 2026-11-16) |
-| Revisión | IA-2 independiente, 2026-12-14: **APTO** en segunda ronda |
+| Revisión | Independiente, 2026-12-14: ronda 1 **NO APTO** (17 hallazgos), ronda 2 **APTO**. No la hizo el auditor del sistema, que está sin motor: fue un revisor en contexto aparte. La ronda 3 del informe interno sigue pendiente |
 | Confianza | **media**: las alertas y sus campos están verificados sobre el índice del manager; el recorte de 6.644 líneas y el denominador de 304 son **declarados**, porque el corpus crudo no se reabrió en esta revisión |
 | Fechas | evento 2026-03-13 · ingesta en el SIEM 2026-11-13 · publicación 2026-12-09 |
 
@@ -223,7 +223,7 @@ independencia de lo que el atacante haga. Aplicado al caso, que sí midió el lo
 
 **Ninguna actividad del compromiso generó una alerta.** Las 42 son todas de reconocimiento: llevan un
 único User-Agent, el de WPScan, y las dos sondas de webshell —hechas con `curl`, y también `404`— no
-aparecen entre ellas. El ataque exitoso fue invisible por construcción; la sonda fallida, también.
+aparecen entre ellas. El ataque exitoso fue invisible por construcción: no hay regla que mire un `2xx`. La sonda, en cambio, cayó dentro del ámbito de `31101` —es un `4xx`— y aun así no está entre las 42: se perdió en la cola del colector, que descartó 265 alertas en el turno.
 
 ![Cómo decide el ruleset: el evento se decodifica, cae en 31100 y se abre en dos ramas, los 4xx hacia 31101 y todo el tráfico exitoso hacia 31108, que es nivel 0](/assets/img/SOC/wordpress-xmlrpc-09-12-26/fig-06-reglas.png)
 
