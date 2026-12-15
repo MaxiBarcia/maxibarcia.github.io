@@ -345,17 +345,23 @@ inventan puntajes.
 | # | Tipo | Acción | Prioridad | Responsable | Estado |
 |---|---|---|---|---|---|
 | 1 | Evidencia | Copiar `access.log` + `error.log` y calcular SHA-256 antes de cualquier cambio | P1 | Analista | Pendiente |
-| 2 | Contención | **Aislar el puerto de switch del origen** — no solo bloquear la IP: es un host interno | P1 | Redes | Pendiente (ejercicio) |
-| 3 | Contención | Invalidar todas las cookies y sesiones de WordPress | P1 | Dueño del activo | Pendiente (ejercicio) |
-| 4 | Contención | Rotar credenciales, empezando por las cuentas de administrador | P1 | Dueño del activo | Pendiente (ejercicio) |
-| 5 | Erradicación | Buscar `404.php` en `wp-content/themes/twentytwentyfour/` y comparar su hash | P1 | Dueño del activo | Pendiente (ejercicio) |
-| 6 | Erradicación | Revisar `uploads/`, `plugins/` y sacar `debug.log` del webroot | P1 | Dueño del activo | Pendiente (ejercicio) |
-| 7 | Investigación | Analizar el host de origen: si es del segmento, es un equipo comprometido o el puesto del pentester | P1 | Analista | Pendiente |
-| 8 | Endurecimiento | Deshabilitar `xmlrpc.php` o bloquear `system.multicall`; MFA y rate limit en `wp-login.php` | P2 | Dueño del activo | Pendiente (ejercicio) |
-| 9 | Detección | `100110` cubre los `2xx` de escáneres conocidos; **falta medir `100111`** con tráfico real | P1 | BlueTeam | **Hecho parcial**: `100110` activa desde 2026-11-17, no re-verificada; `100111` pendiente |
-| 10 | Datos | Habilitar `logall_json` con retención corta, para reconstruir lo que no alerta | P1 | BlueTeam | Pendiente |
+| 2 | Contención | **Aislar el puerto de switch del origen** —no solo bloquear la IP: es un host interno— | P1 | Redes | Pendiente (ejercicio) |
+| 3 | Contención | Invalidar **todas** las cookies y sesiones de WordPress | P1 | Dueño del activo | Pendiente (ejercicio) |
+| 4 | Contención | Rotar credenciales de todas las cuentas, empezando por administradores | P1 | Dueño del activo | Pendiente (ejercicio) |
+| 5 | Erradicación | Buscar `404.php` en `wp-content/themes/twentytwentyfour/` y comparar su hash con el oficial | P1 | Dueño del activo | Pendiente (ejercicio) |
+| 6 | Erradicación | Revisar `uploads/`, `plugins/` y `wp-content/debug.log` | P1 | Dueño del activo | Pendiente (ejercicio) |
+| 7 | Erradicación | Auditar usuarios y roles de WordPress | P1 | Dueño del activo | Pendiente (ejercicio) |
+| 8 | Investigación | Analizar el host de origen: si es del segmento, es un equipo comprometido o el puesto de quien hizo la prueba | P1 | Analista | Pendiente |
+| 9 | Investigación | Extender la búsqueda al corpus completo (1.883.512 líneas): este trabajo cubre el **0,35 %** | P2 | Analista | Pendiente |
+| 10 | Endurecimiento | Deshabilitar `xmlrpc.php` o bloquear `system.multicall` | P2 | Dueño del activo | Pendiente (ejercicio) |
+| 11 | Endurecimiento | MFA y rate limiting en `wp-login.php`; retirar el plugin de gestión de archivos; sacar `debug.log` del webroot | P2 | Dueño del activo | Pendiente (ejercicio) |
+| 12 | Detección | Activar `100110` para cubrir los `2xx` de escáneres conocidos | P1 | BlueTeam | **Hecho** — activa desde 2026-11-17, **no re-verificada** |
+| 13 | Detección | Medir `100111` con tráfico real y ajustar el umbral si genera ruido | P1 | BlueTeam | Pendiente |
+| 14 | Datos | Habilitar `logall_json` con retención corta, para reconstruir lo que no alerta | P1 | BlueTeam | Pendiente |
+| 15 | Proceso | **Ningún cierre por «sin hallazgos» sobre la cola de alertas**: pivotar siempre `200`/`206`/`302` en el log | P1 | Analista | Pendiente |
 
-Esta tabla es un subconjunto: recoge 10 de las 15 acciones del informe. Quedan fuera, entre otras, auditar los usuarios y roles de WordPress (P1), extender la búsqueda al corpus completo —este informe cubre el **0,35 %** de sus 1.883.512 líneas— (P2) y la regla de proceso de no cerrar un caso por «sin hallazgos» sobre la cola de alertas (P1).
+Son las 15 acciones del informe, ni una menos: **12 en P1** y 3 en P2. La única ejecutada es la 12, y
+está marcada como no re-verificada en esta sesión.
 
 Un dato pesa más que la severidad: **el origen está dentro del mismo /24**. La lectura cómoda es «un
 pentester interno». La lectura incómoda es «un puesto de trabajo comprometido desde el que se pivota».
