@@ -46,8 +46,8 @@ image:
 | ID del caso | `SOC-20261116-001` |
 | Analista | L1 (ejercicio del 2026-11-16) |
 | Revisión | Independiente, 2026-12-14: ronda 1 **NO APTO** (17 hallazgos), ronda 2 **APTO**. No la hizo el auditor del sistema, que está sin motor: fue un revisor en contexto aparte. La ronda 3 del informe interno sigue pendiente |
-| Confianza | **media**: las alertas y sus campos están verificados sobre el índice del manager; el recorte de 6.644 líneas y el denominador de 304 son **declarados**, porque el corpus crudo no se reabrió en esta revisión |
-| Fechas | evento 2026-03-13 · ingesta en el SIEM 2026-11-13 · publicación 2026-12-09 |
+| Confianza | **media**, por dos razones: las alertas y sus campos están verificados sobre el índice del manager, y el recorte de 6.644 líneas y el denominador de 304 son **declarados** porque el corpus crudo no se reabrió en esta revisión. A eso se suman las dos hipótesis que el caso deja abiertas: el origen interno y la propiedad del segmento |
+| Fechas | evento 2026-03-13 · ingesta en el SIEM 2026-11-13 · primera publicación 2026-12-09 · esta versión 2026-12-15 |
 
 ## 1. Resumen ejecutivo
 
@@ -272,7 +272,7 @@ login exitoso, acciones del plugin de archivos, lectura de `debug.log`, parámet
 comandos. **Ninguna se validó**, y una regla que no se probó no es una regla: es una hipótesis con
 sintaxis XML.
 
-La que sí se probó y se activó el 2026-11-17 —**no re-verificada en esta sesión**— es más chica:
+La que sí se probó —activada el 2026-11-17 y **no re-verificada en esta sesión**— es más chica. La compuesta que la acompaña sigue sin medir:
 
 ```xml
 <rule id="100110" level="12">
@@ -354,6 +354,8 @@ inventan puntajes.
 | 8 | Endurecimiento | Deshabilitar `xmlrpc.php` o bloquear `system.multicall`; MFA y rate limit en `wp-login.php` | P2 | Dueño del activo | Pendiente (ejercicio) |
 | 9 | Detección | `100110` cubre los `2xx` de escáneres conocidos; **falta medir `100111`** con tráfico real | P1 | BlueTeam | **Hecho parcial**: `100110` activa desde 2026-11-17, no re-verificada; `100111` pendiente |
 | 10 | Datos | Habilitar `logall_json` con retención corta, para reconstruir lo que no alerta | P1 | BlueTeam | Pendiente |
+
+Esta tabla es un subconjunto: recoge 10 de las 15 acciones del informe. Quedan fuera, entre otras, auditar los usuarios y roles de WordPress (P1), extender la búsqueda al corpus completo —este informe cubre el **0,35 %** de sus 1.883.512 líneas— (P2) y la regla de proceso de no cerrar un caso por «sin hallazgos» sobre la cola de alertas (P1).
 
 Un dato pesa más que la severidad: **el origen está dentro del mismo /24**. La lectura cómoda es «un
 pentester interno». La lectura incómoda es «un puesto de trabajo comprometido desde el que se pivota».
