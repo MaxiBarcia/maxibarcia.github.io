@@ -45,7 +45,7 @@ image:
 |---|---|
 | ID del caso | `SOC-20261116-001` |
 | Analista | L1 (ejercicio del 2026-11-16) |
-| Revisión | Independiente, 2026-12-14: ronda 1 **NO APTO** (17 hallazgos), ronda 2 **APTO**. No la hizo el auditor del sistema, que está sin motor: fue un revisor en contexto aparte. La ronda 3 del informe interno sigue pendiente |
+| Revisión | Independiente, 2026-12-14: ronda 1 **NO APTO** (17 hallazgos), ronda 2 **APTO**. No la hizo el auditor del sistema, que está sin motor: fue un revisor en contexto aparte. La ronda 3 del informe interno **no se ejecutó**: el auditor del sistema está sin motor |
 | Confianza | **media**, por dos razones: las alertas y sus campos están verificados sobre el índice del manager, y el recorte de 6.644 líneas y el denominador de 304 son **declarados** porque el corpus crudo no se reabrió en esta revisión. A eso se suman las dos hipótesis que el caso deja abiertas: el origen interno y la propiedad del segmento |
 | Fechas | evento 2026-03-13 · ingesta en el SIEM 2026-11-13 · primera publicación 2026-12-09 · esta versión 2026-12-15 |
 
