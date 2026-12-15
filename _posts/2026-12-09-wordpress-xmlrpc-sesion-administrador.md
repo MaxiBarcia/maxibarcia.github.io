@@ -31,7 +31,7 @@ hashtags:
 toc_label: "Contenido"
 toc_sticky: true
 image:
-  path: /assets/img/SOC/wordpress-xmlrpc-09-12-26/banner.png
+  path: /assets/img/SOC/wordpress-xmlrpc-09-12-26/banner.jpg
   alt: "Report cover: a full WordPress admin session in forty minutes, and zero alerts on the breach"
 ---
 
