@@ -145,7 +145,7 @@ def transform_body(body):
         # imagen con espacios sin envolver en <...>
         m_img = re.match(r"^(\s*!\[[^\]]*\]\()(/assets/img/[^)\n]*\s[^)\n]*)(\)\s*)$", line)
         if m_img and not m_img.group(2).startswith("<"):
-            line = m_img.group(1) + "<" + m_img.group(2) + ">" + m_img.group(3)
+            line = m_img.group(1) + "<" + m_img.group(2).strip() + ">" + m_img.group(3)
             img_fixed += 1
         out.append(line)
     body = "\n".join(out)

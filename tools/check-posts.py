@@ -300,7 +300,7 @@ def revisar(ruta: str, estricto: bool, errores: list, avisos: list) -> None:
 
     # --- imágenes del cuerpo ---
     for alt, destino_ang, destino_plano in RE_IMG.findall(texto):
-        destino = destino_ang or destino_plano
+        destino = (destino_ang or destino_plano).strip()
         resuelto = resolver(ruta, destino)
         if resuelto is None:
             continue
@@ -360,6 +360,7 @@ def revisar(ruta: str, estricto: bool, errores: list, avisos: list) -> None:
 
     # --- enlaces internos ---
     for texto_enlace, destino in RE_LINK.findall(texto):
+        destino = destino.strip()
         if destino.startswith(("http://", "https://", "//", "mailto:", "data:", "#")):
             continue
         resuelto = resolver(ruta, destino)

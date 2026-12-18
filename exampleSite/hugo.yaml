@@ -17,6 +17,10 @@ menus:
     - name: Contact
       url: https://maxibarcia.com/#contact
       weight: 30
+# RSS de la home en /feed.xml (URL publicada por Jekyll y enlazada desde maxibarcia.com)
+outputFormats:
+  rss:
+    baseName: feed
 disableKinds:
   - taxonomy
   - term
