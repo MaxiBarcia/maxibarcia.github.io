@@ -1,0 +1,59 @@
+<footer class="mt-16 border-t border-border/70">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a class="inline-flex items-center gap-2 font-mono text-lg font-bold" href="{{ site.Home.RelPermalink }}">
+          <span class="text-accent-cyan">&gt;_</span>
+          <span>maxi<span class="text-accent-cyan">barcia</span></span>
+        </a>
+        <p class="mt-3 max-w-xs text-sm leading-6 nerdy-muted">Defining action plans to achieve cyber-resilience.</p>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[11px] font-bold uppercase tracking-widest nerdy-muted-soft">Explore</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="https://maxibarcia.com/perfil.html" target="_blank" rel="noopener noreferrer">Profile</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="https://maxibarcia.com/habilidades.html" target="_blank" rel="noopener noreferrer">Skills</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="https://maxibarcia.com/proyectos.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="{{ relURL "writeups/" }}">Writeups</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="https://maxibarcia.com/cheatsheet.html" target="_blank" rel="noopener noreferrer">Cheatsheet</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="https://maxibarcia.com/estudio.html" target="_blank" rel="noopener noreferrer">Study</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[11px] font-bold uppercase tracking-widest nerdy-muted-soft">Contact</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="mailto:maxibarcia@gmail.com">maxibarcia@gmail.com</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="tel:+34611173326">+34 611 17 33 26</a></li>
+          <li><a class="nerdy-muted transition-colors hover:text-accent-cyan" href="https://maxibarcia.github.io/" target="_blank" rel="noopener noreferrer">maxibarcia.github.io</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[11px] font-bold uppercase tracking-widest nerdy-muted-soft">Social</h4>
+        <div class="mt-4 flex items-center gap-3">
+          <a class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300/80 bg-white/70 text-slate-700 transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300" href="https://github.com/MaxiBarcia" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            {{ partial "components/icon.html" (dict "name" "github" "class" "h-4 w-4") }}
+          </a>
+          <a class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300/80 bg-white/70 text-slate-700 transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300" href="https://www.linkedin.com/in/maxib-sec/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            {{ partial "components/icon.html" (dict "name" "linkedin" "class" "h-4 w-4") }}
+          </a>
+          <a class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300/80 bg-white/70 text-slate-700 transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300" href="mailto:maxibarcia@gmail.com" aria-label="Email">
+            {{ partial "components/icon.html" (dict "name" "mail" "class" "h-4 w-4") }}
+          </a>
+          <a class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300/80 bg-white/70 text-slate-700 transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300" href="https://maxibarcia.com" target="_blank" rel="noopener noreferrer" aria-label="Website">
+            {{ partial "components/icon.html" (dict "name" "website" "class" "h-4 w-4") }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-border/70">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs nerdy-muted-soft sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <p>&copy; {{ now.Year }} Maxi Barcia — Made with <span class="text-accent-purple" aria-hidden="true">&#10084;</span> and a lot of <code class="rounded border border-slate-300/80 bg-slate-100/70 px-1 py-0.5 font-mono text-[10px] dark:border-slate-700 dark:bg-slate-900/60">sudo</code>.</p>
+      <p>Designed &amp; developed with as much coffee as nmap running.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+name: experience
+label: Experience
+description: Professional work history
+quick: true
+weight: 30
+roles:
+  - title: Cybersecurity Analyst
+    company: KLBRS · Spain
+    period: May 2025 - Present
+    highlights:
+      - Tune SIEM detection rules and build custom MITRE ATT&CK use cases in Wazuh and Splunk.
+      - Support black-box and grey-box audits on web applications and internal infrastructure.
+      - Develop an internal full-stack vulnerability scanning platform with Python, Burp Suite, OWASP ZAP and Nessus.
+      - Manage GitHub repositories and CI/CD pipelines, integrating SAST/DAST criteria into development.
+      - Deploy hybrid multi-cloud environments on AWS and Azure with secure VPCs and IAM policies.

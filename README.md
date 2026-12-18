@@ -1,56 +1,71 @@
-# Chirpy Starter
+# maxibarcia.github.io
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Sitio personal de Maxi Barcia (`https://maxibarcia.github.io/`) construido con **Hugo** y el tema
+Nerdy personalizado (fork `MaxiBarcia/maxibarcia-hugo`, MIT).
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## Estructura
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+| Ruta | Qué es |
+|---|---|
+| `exampleSite/hugo.yaml` | Configuración del sitio (`baseURL`, menú, módulos, Goldmark) |
+| `exampleSite/content/posts/` | Los 120 writeups (Markdown con front matter Hugo) |
+| `exampleSite/content/writeups/` | Página catálogo `/writeups/` (lee `data/writeups.yaml`) |
+| `exampleSite/data/` | Sidebar, terminal, proyectos destacados y catálogo `writeups.yaml` |
+| `exampleSite/data/writeups.yaml` | 120 writeups con título, fecha, descripción, URL, tags, filtros y miniatura local |
+| `exampleSite/static/assets/img/` | Imágenes y videos de los posts (rutas `/assets/img/...` intactas) |
+| `exampleSite/assets/images/` | Miniaturas de `/writeups/` y banners de proyectos |
+| `layouts/`, `assets/` | Tema y personalizaciones (Hugo + Tailwind) |
+| `tools/check-posts.py` | Guard de publicación: revisa los `.md` de `exampleSite/content/posts/` |
+| `tools/check-built.py` | Verificación del `public/` generado: posts, enlaces, imágenes e identidad |
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
+## Desarrollo local
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+Requiere **Hugo Extended 0.172.3**, Node 24+ y Python 3.
+
+```powershell
+npm ci
+# anteponer Hugo al PATH si no está instalado globalmente
+npm run server:local     # http://localhost:1313/
+npm run build            # genera exampleSite/public/
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+## Validación
 
-## Usage
+```powershell
+python tools/check-posts.py
+npm run build
+python tools/check-built.py exampleSite/public
+```
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+El guard `check-posts.py` es el port del usado con Jekyll (mismos patrones, mismo baseline
+`tools/check-posts.baseline`, mismo código de salida). `check-built.py` comprueba que los 120 posts
+tienen página en su URL canónica (`/posts/<slug>/` y las dos URLs con `permalink` propio), que no hay
+enlaces/recursos internos rotos, que no quedan Liquid ni HTML crudo omitido, y que no aparece `Nyx`
+en el HTML.
 
-## Contributing
+## Publicación
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+`.github/workflows/validate.yml` corre el guard y el build en cada push/PR.
+`.github/workflows/pages-deploy.yml` instala Hugo 0.172.3 (SHA-256 verificado), ejecuta `npm ci`,
+construye el sitio, verifica `exampleSite/public/` y lo publica en GitHub Pages.
 
-## License
+## Front matter de un post
 
-This work is published under [MIT][mit] License.
+```yaml
+---
+title: "..."
+date: 2026-01-01
+description: "..."
+tags: [tag1, tag2]
+categories: [soc]
+image: /assets/img/.../banner.png   # opcional
+url: /posts/<slug>/                 # conserva la URL pública; no cambiarlo
+---
+```
 
-<<<<<<< HEAD
-## 🧠 Tecnologías con las que está construido
+Los writeups que aparecen en `/writeups/` se listan en `exampleSite/data/writeups.yaml` y su
+miniatura local vive en `exampleSite/assets/images/writeups/`.
 
-![Jekyll](https://img.shields.io/badge/Jekyll-CC0000?style=flat-square&logo=jekyll&logoColor=white)
-![Ruby](https://img.shields.io/badge/Ruby-CC342D?style=flat-square&logo=ruby&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![SCSS](https://img.shields.io/badge/SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
+## Licencia
 
-
-=======
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
->>>>>>> parent of 0515a8e3 (Update README.md)
+MIT.

@@ -1,0 +1,77 @@
+id: featured-projects
+type: projects
+icon: repository
+title: Featured Projects
+items:
+  - title: Wazuh Home Labs (SIEM)
+    role: Creator · SOC Lab
+    description: SOC home lab running Wazuh on Raspberry Pi 5 with brute-force detection,
+      Docker log collection, MITRE ATT&CK mapping and automated deployment scripts.
+    image: images/projects/wazuh-home-labs.png
+    image_alt: "Wazuh SIEM Lab banner with a Raspberry Pi 5"
+    tech:
+      - Wazuh
+      - Raspberry Pi 5
+      - Docker
+    accent: cyan
+    type: Lab
+    writeup: https://maxibarcia.github.io/posts/project-siem-in-pi5/
+    links:
+      - label: Code
+        url: https://github.com/MaxiBarcia/wazuh-home-labs
+        icon: github
+      - label: Writeup
+        url: https://maxibarcia.github.io/posts/project-siem-in-pi5/
+        icon: article
+  - title: Jarvis Lab (MCP + LLM)
+    role: Creator · AI Security Lab
+    description: AI infrastructure that manages a pentesting lab in VirtualBox through
+      an MCP server, SSH with least privilege and explicit trust boundaries.
+    image: images/projects/jarvis.svg
+    image_alt: "Project JARVIS diagram with Windows host and Kali Linux"
+    tech:
+      - Claude Code
+      - MCP
+      - VirtualBox
+    accent: purple
+    type: Project
+    writeup: https://maxibarcia.github.io/posts/proyecto-jarvis-lab-ia/
+    links:
+      - label: Writeup
+        url: https://maxibarcia.github.io/posts/proyecto-jarvis-lab-ia/
+        icon: article
+  - title: "SOC Investigación: Injection (T1055)"
+    role: SOC Investigation · Sysmon + Splunk
+    description: Process injection (T1055) investigation in randomfile.exe with
+      Sysmon telemetry, Splunk hunting and escalation to SYSTEM, including IOCs
+      and timeline.
+    image: images/projects/injection-t1055.jpg
+    image_alt: "Process Injection T1055 investigation banner"
+    tech:
+      - Sysmon
+      - Splunk
+      - MITRE T1055
+    accent: emerald
+    type: Report
+    writeup: https://maxibarcia.github.io/posts/soc-incident-response-randomfile/
+    links:
+      - label: Writeup
+        url: https://maxibarcia.github.io/posts/soc-incident-response-randomfile/
+        icon: article
+  - title: Vulnerability Management
+    role: SOC Report · Production Instance
+    description: Production hardening and vulnerability management case with five
+      findings, no exploitable CVE, 55 patches closed and detection engineering notes.
+    image: images/projects/vulnerability-management.png
+    image_alt: "Vulnerability management in a production instance report cover"
+    tech:
+      - Linux
+      - AWS
+      - Hardening
+    accent: amber
+    type: Report
+    writeup: https://maxibarcia.github.io/posts/gestion-vulnerabilidades-ec2-produccion/
+    links:
+      - label: Writeup
+        url: https://maxibarcia.github.io/posts/gestion-vulnerabilidades-ec2-produccion/
+        icon: article

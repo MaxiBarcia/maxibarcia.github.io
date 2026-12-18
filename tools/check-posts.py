@@ -27,10 +27,14 @@ Las reglas 6 a 11 se aplican en modo bloqueante a los posts con fecha
 >= UMBRAL_ESTRICTO. Los anteriores solo avisan: son histórico y no se
 reescriben para pasar el guard. `--strict` fuerza todo.
 
+Copia portada de Jekyll → Hugo del mismo guard (H-0020 R-3):
+mismos patrones, mismo baseline, mismo exit code; solo cambian las rutas
+(fuente en exampleSite/content/posts, assets en exampleSite/static).
+
 Uso:
     python3 tools/check-posts.py                      # todo, con baseline
-    python3 tools/check-posts.py _posts/x.md          # solo algunos
-    python3 tools/check-posts.py --strict _posts/x.md # bloquea todo, ignora baseline
+    python3 tools/check-posts.py exampleSite/content/posts/x.md
+    python3 tools/check-posts.py --strict exampleSite/content/posts/x.md
     python3 tools/check-posts.py --baseline           # reescribe el baseline
 Salida: 0 si todo pasa, 1 si hay bloqueantes nuevos.
 """
@@ -43,7 +47,8 @@ import struct
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-POSTS = os.path.join(RAIZ, "_posts")
+POSTS = os.path.join(RAIZ, "exampleSite", "content", "posts")
+STATIC = os.path.join(RAIZ, "exampleSite", "static")
 BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-posts.baseline")
 
 # desde esta fecha las reglas nuevas bloquean; antes solo avisan
@@ -70,13 +75,13 @@ PATRONES_PROHIBIDOS = [
     ("codificacion", re.compile(r"[\u00c3\u00c2\ufffd]"), "texto doblemente codificado (Ã, Â o U+FFFD): el .md se reescribió con Get-Content"),
 ]
 
-RE_IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+RE_IMG = re.compile(r"!\[([^\]]*)\]\((?:<([^>]+)>|([^)\s]+))(?:\s+\"[^\"]*\")?\)")
 RE_LINK = re.compile(r"(?<!\!)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 # igual que Jekyll (DATE_FILENAME_MATCHER): mes y día pueden ser de un dígito
 RE_NOMBRE = re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})-(.+)\.md$")
 RE_SLUG_ESTRICTO = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
-# plantillas y borradores que Jekyll no publica; no son posts
-IGNORAR = {"Template-Base.md"}
+# la página índice de la sección no es un post
+IGNORAR = {"_index.md"}
 
 
 def cargar_baseline() -> set:
@@ -97,7 +102,7 @@ def front_matter(texto: str):
 
 def leer_bloque(fm: str, clave_nombre: str):
     """Devuelve el texto del bloque `clave:` (inline o multilinea)."""
-    m = re.search(rf"^{clave_nombre}:[ \t]*(.*)$((?:\r?\n[ \t]+.*)*)", fm, re.M)
+    m = re.search(rf"^{clave_nombre}:[ \t]*(.*)$((?:\r?\n(?:[ \t]+.*|-.*))*)?", fm, re.M)
     if not m:
         return None
     return (m.group(1) + m.group(2)).strip()
@@ -188,20 +193,35 @@ def resolver(ruta_post: str, destino: str):
     if not limpio:
         return None
     if limpio.startswith("/"):
-        return os.path.join(RAIZ, limpio.lstrip("/")), limpio
+        return os.path.join(STATIC, limpio.lstrip("/")), limpio
     return os.path.join(os.path.dirname(ruta_post), limpio), limpio
+
+
+def urls_publicadas():
+    """URLs canónicas (url: del front matter Hugo) de todos los posts."""
+    urls = set()
+    for f in os.listdir(POSTS):
+        if not f.endswith(".md") or f in IGNORAR:
+            continue
+        with open(os.path.join(POSTS, f), encoding="utf-8", errors="replace") as fh:
+            m = re.search(r"^url:\s*(\S+)", fh.read(), re.M)
+        if m:
+            urls.add(m.group(1).strip("\"'").rstrip("/") or "/")
+    return urls
+
+
+URLS_POSTS = urls_publicadas()
 
 
 def existe_pagina(limpio: str) -> bool:
     sin_barra = limpio.rstrip("/") or "/"
-    if sin_barra in RUTAS_FIJAS:
+    if sin_barra in RUTAS_FIJAS or sin_barra in URLS_POSTS:
         return True
-    if sin_barra.startswith("/posts/"):
-        slug = sin_barra[len("/posts/"):].rstrip("/")
-        return any(f.endswith("-" + slug + ".md") for f in os.listdir(POSTS))
+    if sin_barra.startswith("/writeups"):
+        return True
     if sin_barra.startswith(("/tags/", "/categories/")):
         return True
-    return True
+    return False
 
 
 def revisar(ruta: str, estricto: bool, errores: list, avisos: list) -> None:
@@ -279,7 +299,8 @@ def revisar(ruta: str, estricto: bool, errores: list, avisos: list) -> None:
             error(tipo, f"{rel}:{linea}: {motivo} -> {hallado.group(0)[:60]}")
 
     # --- imágenes del cuerpo ---
-    for alt, destino in RE_IMG.findall(texto):
+    for alt, destino_ang, destino_plano in RE_IMG.findall(texto):
+        destino = destino_ang or destino_plano
         resuelto = resolver(ruta, destino)
         if resuelto is None:
             continue
@@ -300,49 +321,42 @@ def revisar(ruta: str, estricto: bool, errores: list, avisos: list) -> None:
         if not alt.strip():
             avisos.append(f"{rel}:{linea}: imagen sin texto alternativo -> {destino}")
 
-    # --- portada ---
+    # --- portada (Hugo: image es una ruta string) ---
     portada = leer_bloque(fm, "image")
     if portada:
-        mpath = re.search(r"path:\s*(\S+)", portada)
-        malt = re.search(r"alt:\s*(.+)", portada)
-        if not mpath:
-            error("portada", f"{rel}: bloque 'image' sin 'path'")
+        destino = portada.strip().strip("\"'")
+        resuelto = resolver(ruta, destino)
+        if resuelto is None:
+            error("portada", f"{rel}: 'image' debe ser una ruta local, no una URL")
         else:
-            destino = mpath.group(1).strip("\"'")
-            resuelto = resolver(ruta, destino)
-            if resuelto is None:
-                error("portada", f"{rel}: 'image.path' debe ser una ruta local, no una URL")
+            archivo, _ = resuelto
+            if not os.path.exists(archivo):
+                errores.append(("portada", f"{rel}: portada inexistente -> {destino}"))
             else:
-                archivo, _ = resuelto
-                if not os.path.exists(archivo):
-                    errores.append(("portada", f"{rel}: portada inexistente -> {destino}"))
+                ext = os.path.splitext(archivo)[1].lower()
+                if ext not in EXT_IMAGEN - {".gif"}:
+                    error("portada-formato", f"{rel}: portada en {ext}, no permitida")
+                peso = os.path.getsize(archivo)
+                if peso > PESO_PORTADA_MAX:
+                    error("portada-peso", f"{rel}: portada de {peso/1024/1024:.1f} MB (máximo 6 MB)")
+                elif peso > PESO_PORTADA_OK:
+                    avisos.append(f"{rel}: portada de {peso/1024:.0f} KB (conviene bajarla de 800 KB)")
+                dims = tam_imagen(archivo)
+                if dims:
+                    w, h = dims
+                    if w < ANCHO_MINIMO_PORTADA:
+                        error("portada-tamano", f"{rel}: portada de {w}px de ancho (mínimo {ANCHO_MINIMO_PORTADA})")
+                    if h:
+                        ratio = w / h
+                        visible = min(ratio, RATIO_PORTADA) / max(ratio, RATIO_PORTADA)
+                        detalle = (f"{rel}: portada {w}x{h} (ratio {ratio:.2f}); el tema recorta a "
+                                   f"40:21 = 1.905 y sobrevive el {visible * 100:.0f} %")
+                        if visible < VISIBLE_BLOQUEO:
+                            error("portada-ratio", detalle)
+                        elif visible < VISIBLE_AVISO:
+                            avisos.append(detalle + " - conviene rehacerla a 2400x1260")
                 else:
-                    ext = os.path.splitext(archivo)[1].lower()
-                    if ext not in EXT_IMAGEN - {".gif"}:
-                        error("portada-formato", f"{rel}: portada en {ext}, no permitida")
-                    peso = os.path.getsize(archivo)
-                    if peso > PESO_PORTADA_MAX:
-                        error("portada-peso", f"{rel}: portada de {peso/1024/1024:.1f} MB (máximo 6 MB)")
-                    elif peso > PESO_PORTADA_OK:
-                        avisos.append(f"{rel}: portada de {peso/1024:.0f} KB (conviene bajarla de 800 KB)")
-                    dims = tam_imagen(archivo)
-                    if dims:
-                        w, h = dims
-                        if w < ANCHO_MINIMO_PORTADA:
-                            error("portada-tamano", f"{rel}: portada de {w}px de ancho (mínimo {ANCHO_MINIMO_PORTADA})")
-                        if h:
-                            ratio = w / h
-                            visible = min(ratio, RATIO_PORTADA) / max(ratio, RATIO_PORTADA)
-                            detalle = (f"{rel}: portada {w}x{h} (ratio {ratio:.2f}); el tema recorta a "
-                                       f"40:21 = 1.905 y sobrevive el {visible * 100:.0f} %")
-                            if visible < VISIBLE_BLOQUEO:
-                                error("portada-ratio", detalle)
-                            elif visible < VISIBLE_AVISO:
-                                avisos.append(detalle + " — conviene rehacerla a 2400x1260")
-                    else:
-                        avisos.append(f"{rel}: no se pudo medir la portada {destino}")
-        if not malt:
-            error("portada", f"{rel}: portada sin 'alt' (el atributo alt queda vacío)")
+                    avisos.append(f"{rel}: no se pudo medir la portada {destino}")
 
     # --- enlaces internos ---
     for texto_enlace, destino in RE_LINK.findall(texto):

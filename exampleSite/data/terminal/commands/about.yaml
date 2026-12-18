@@ -1,0 +1,12 @@
+name: about
+label: About
+description: Information about me
+quick: true
+weight: 10
+greeting: "Hello, I'm"
+person_name: "Maxi Barcia (kaD)"
+summary: Cybersecurity Analyst · SOC N1 · Detection Engineering · Red Team.
+details:
+  - I tune SIEM rules (Wazuh, Splunk), build MITRE ATT&CK detections and automate
+    SOC workflows with Python.
+  - Hands-on labs and writeups at maxibarcia.github.io

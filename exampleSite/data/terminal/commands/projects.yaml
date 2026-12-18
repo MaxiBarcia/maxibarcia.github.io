@@ -1,0 +1,42 @@
+name: projects
+label: Projects
+description: View my portfolio projects
+quick: true
+weight: 40
+items:
+  - name: Wazuh Home Labs
+    type: Lab
+    role: Creator and maintainer
+    tech:
+      - Wazuh
+      - Raspberry Pi 5
+      - Docker
+    description: SOC home lab running Wazuh on Raspberry Pi 5 with brute-force detection, Docker log collection, MITRE ATT&CK mapping and automated deployment scripts.
+    url: https://github.com/MaxiBarcia/wazuh-home-labs
+  - name: SOC Autopilot
+    type: Tool
+    role: Creator
+    tech:
+      - Python
+      - Wazuh
+      - TheHive
+    description: Python and Bash suite that correlates Wazuh logs with MITRE ATT&CK rules and opens TheHive cases automatically for the analyst to review.
+    url: https://github.com/MaxiBarcia/Obsidian
+  - name: Phish-In-A-Box
+    type: Tool
+    role: Creator
+    tech:
+      - Python
+      - SMTP
+      - Docker
+    description: Internal training kit to run simulated phishing campaigns, report click metrics and support security awareness training.
+    url: https://github.com/MaxiBarcia
+  - name: SIEM Home Lab
+    type: Lab
+    role: Creator
+    tech:
+      - Wazuh
+      - Active Directory
+      - MITRE ATT&CK
+    description: Practice lab with Wazuh monitoring a test Active Directory domain, documented step by step as a ready-to-share writeup.
+    url: https://github.com/MaxiBarcia

@@ -1,0 +1,43 @@
+name: skills
+label: Skills
+description: My technical stack
+quick: true
+weight: 20
+categories:
+  - key: security_operations
+    items:
+      - Wazuh
+      - Splunk
+      - Microsoft Sentinel
+      - ELK Stack
+      - Sysmon
+  - key: detection_engineering
+    items:
+      - MITRE ATT&CK
+      - Threat Hunting
+      - Incident Response
+      - Alert Triage
+      - Detection Rules
+  - key: offensive_and_purple_team
+    items:
+      - Red Team
+      - Purple Team
+      - Burp Suite
+      - BloodHound
+      - Hack The Box
+  - key: automation_and_devsecops
+    items:
+      - Python
+      - Bash
+      - PowerShell
+      - FastAPI
+      - Docker
+      - CI/CD
+  - key: cloud_and_infrastructure
+    items:
+      - AWS
+      - Azure
+      - Linux
+      - Windows Server
+      - Active Directory
+      - Raspberry Pi

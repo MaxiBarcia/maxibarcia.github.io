@@ -1,0 +1,14 @@
+<header class="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl flex-col gap-2 py-3 pl-4 pr-14 sm:flex-row sm:items-center sm:justify-between sm:py-4 sm:pl-6 sm:pr-20 lg:pl-8 lg:pr-20" aria-label="Main navigation">
+    <a class="group inline-flex shrink-0 items-center gap-2 text-base font-bold sm:text-lg" href="{{ site.Home.RelPermalink }}">
+      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 font-mono text-xs text-primary transition group-hover:scale-105 sm:h-8 sm:w-8 sm:text-sm">~/</span>
+      <span class="whitespace-nowrap">{{ site.Title }}</span>
+      {{ with site.Params.handle }}<span class="whitespace-nowrap font-mono text-xs font-semibold text-primary sm:text-sm">({{ . }})</span>{{ end }}
+    </a>
+    <div class="hide-scrollbar flex items-center gap-4 overflow-x-auto whitespace-nowrap">
+      {{ range site.Menus.main }}
+        <a class="shrink-0 text-xs font-medium transition-colors sm:text-sm {{ if or ($.IsMenuCurrent "main" .) (eq .URL $.RelPermalink) }}text-accent-cyan{{ else }}text-muted-foreground hover:text-foreground{{ end }}" href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </div>
+  </nav>
+</header>

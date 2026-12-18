@@ -1,0 +1,65 @@
+{{ define "main" }}
+  {{ $data := hugo.Data.writeups | default dict }}
+  {{ $items := $data.items | default slice }}
+  {{ $filters := $data.filters | default slice }}
+  {{ $count := len $items }}
+
+  <div class="mx-auto max-w-5xl" data-writeups-root>
+    {{ partial "components/page-heading.html" (dict "title" .Title "description" .Description "eyebrow" "~/writeups" "accent" "cyan") }}
+
+    <div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-1 font-mono text-[11px] uppercase tracking-widest nerdy-muted-soft">Filter:</span>
+        <button type="button" class="writeup-tag is-active" data-writeup-tag="" aria-pressed="true">`all`</button>
+        {{ range $filters }}
+          <button type="button" class="writeup-tag" data-writeup-tag="{{ . }}" aria-pressed="false">`{{ . }}`</button>
+        {{ end }}
+      </div>
+      <label class="relative block w-full lg:w-72">
+        <span class="sr-only">Search writeups</span>
+        <input type="search" data-writeups-search placeholder="Search writeups..." autocomplete="off" class="w-full rounded-lg border border-slate-300/80 bg-white/90 px-3 py-2 font-mono text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-accent-cyan dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:placeholder:text-slate-500">
+      </label>
+    </div>
+
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs nerdy-muted-soft">
+      <span data-writeups-count>{{ $count }} writeups</span>
+      <span>Newest first</span>
+    </div>
+
+    <div class="grid gap-4">
+      {{ range $items }}
+        {{ $item := . }}
+        {{ $hasImage := .image }}
+        {{ $search := printf "%s %s %s %s" .title .description (delimit (.categories | default slice) " ") (delimit (.tags | default slice) " ") | lower }}
+        <a data-writeup-card data-search="{{ $search }}" data-tags="{{ delimit (.filters | default slice) "|" }}" class="group nerdy-card nerdy-card-hover nerdy-card-accent-cyan grid overflow-hidden{{ if $hasImage }} md:grid-cols-[minmax(0,1fr)_340px]{{ end }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+          <div class="flex min-w-0 flex-col p-5 md:p-6">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs nerdy-muted-soft">
+              {{ with .date }}<time datetime="{{ . }}">{{ (time.AsTime .).Format "Jan 2, 2006" }}</time>{{ end }}
+              {{ range first 2 .categories }}<span class="nerdy-chip nerdy-chip-cyan">{{ . }}</span>{{ end }}
+            </div>
+            <h2 class="nerdy-card-title nerdy-title-accent-cyan mt-2 text-xl font-bold tracking-tight">{{ .title }}</h2>
+            {{ with .description }}<p class="mt-2 line-clamp-3 text-sm leading-6 nerdy-muted">{{ . }}</p>{{ end }}
+            <span class="mt-auto inline-flex items-center gap-2 pt-4 font-mono text-[11px] font-bold uppercase tracking-widest text-accent-cyan">
+              Read writeup
+              <span aria-hidden="true">-&gt;</span>
+            </span>
+          </div>
+          {{ with .image }}
+            {{ with resources.Get . }}
+              <div class="order-first px-5 pt-5 md:order-last md:flex md:items-center md:py-4 md:pl-0 md:pr-4">
+                <div class="aspect-video w-full overflow-hidden rounded-lg border border-slate-300/60 bg-slate-100 dark:border-slate-700/70 dark:bg-slate-900/60">
+                  <img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" src="{{ .RelPermalink }}"{{ if ne .MediaType.SubType "svg" }} width="640" height="360"{{ end }} alt="{{ $item.image_alt | default (printf "%s preview" $item.title) }}" loading="lazy" decoding="async">
+                </div>
+              </div>
+            {{ end }}
+          {{ end }}
+        </a>
+      {{ else }}
+        {{ partial "components/empty-state.html" (dict "message" "No writeups found in data/writeups.yaml.") }}
+      {{ end }}
+      <div data-writeups-empty class="hidden nerdy-card p-6 text-center text-sm nerdy-muted">
+        No writeups match your search or filter.
+      </div>
+    </div>
+  </div>
+{{ end }}

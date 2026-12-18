@@ -1,0 +1,53 @@
+profile:
+  name: "Maxi Barcia"
+  alias: "( kaD )"
+  title: Cybersecurity Analyst
+  description: Cybersecurity Analyst with SOC N1 knowledge and Red Team experience. I turn alert signals into decisions, and decisions into scripts.
+  status:
+    label: Status
+    value: Open to new opportunities
+    preference_label: Location
+    preference: Valencia, Spain · Hybrid / Remote
+  links:
+    - icon: github
+      label: github.com/MaxiBarcia
+      url: https://github.com/MaxiBarcia
+    - icon: linkedin
+      label: linkedin.com/in/maxib-sec
+      url: https://www.linkedin.com/in/maxib-sec/
+    - icon: mail
+      label: maxibarcia@gmail.com
+      url: mailto:maxibarcia@gmail.com
+    - icon: website
+      label: maxibarcia.com
+      url: https://maxibarcia.com
+
+sections:
+  - id: profile-stats
+    type: stats
+    title: Profile Stats
+    items:
+      - label: Experience
+        value: 3+ years
+        accent: emerald
+      - label: Focus
+        value: SOC · Detection
+        accent: cyan
+      - label: Certification
+        value: CompTIA Security+
+        accent: amber
+      - label: Languages
+        value: Spanish · English
+        accent: purple
+  - id: core-stack
+    type: tags
+    title: Stack
+    items:
+      - Wazuh
+      - Splunk
+      - Sentinel
+      - Sysmon
+      - Python
+      - MITRE ATT&CK
+      - Purple Team
+      - DevSecOps

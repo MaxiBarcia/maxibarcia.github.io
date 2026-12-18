@@ -1,0 +1,15 @@
+{{- /* Reemplaza el include Liquid embed/video.html de Chirpy.
+       Uso: {{< video src="/assets/img/..." title="..." autoplay="true" loop="true" muted="true" >}} */ -}}
+{{- $src := .Get "src" -}}
+{{- $title := .Get "title" -}}
+{{- $ext := path.Ext $src | strings.TrimPrefix "." -}}
+{{- $mime := cond (eq $ext "webm") "video/webm" (cond (eq $ext "mp4") "video/mp4" (printf "video/%s" $ext)) -}}
+<p>
+  <video class="embed-video file" controls{{ if eq (.Get "autoplay") "true" }} autoplay{{ end }}{{ if eq (.Get "loop") "true" }} loop{{ end }}{{ if eq (.Get "muted") "true" }} muted{{ end }}>
+    <source src="{{ $src | relURL }}" type="{{ $mime }}">
+    Your browser does not support the video tag. Here is a <a href="{{ $src | relURL }}">link to the video file</a> instead.
+  </video>
+  {{- with $title }}
+  <em>{{ . }}</em>
+  {{- end }}
+</p>

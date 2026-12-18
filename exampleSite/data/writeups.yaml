@@ -1,0 +1,3211 @@
+filters:
+- HTB
+- DockerLabs
+- HackMyVM
+- SOC
+- Linux
+- Windows
+- Active Directory
+- Web
+- Privilege Escalation
+- CVE
+items:
+- title: 'WordPress comprometido en 40 minutos por XML-RPC: el SIEM no vio nada'
+  date: '2026-12-09'
+  description: 'Corpus de laboratorio: 4.799 peticiones a xmlrpc.php, una sesión de administrador, 364 páginas del panel y una sonda de webshell. Un compromiso de 40 minutos que el SIEM no alertó, y por qué.'
+  url: https://maxibarcia.github.io/posts/wordpress-xmlrpc-sesion-administrador/
+  image: images/writeups/wordpress-xmlrpc-sesion-administrador.jpg
+  image_alt: 'Report cover: a full WordPress admin session in forty minutes, and zero alerts on the breach'
+  categories:
+  - soc
+  - wazuh
+  - blueteam
+  tags:
+  - wordpress
+  - xmlrpc
+  - wazuh
+  - siem
+  - dfir
+  - threathunting
+  - mitreattack
+  - bruteforce
+  - webshell
+  - blueteam
+  - triage
+  filters:
+  - SOC
+  - Web
+- title: Gestión de vulnerabilidades en una instancia de producción
+  date: '2026-12-08'
+  description: 'Informe de intervención sobre una instancia de producción: cinco hallazgos, ningún CVE explotable, 55 parches aplicados y 47 minutos de servicio perdidos por un diagnóstico equivocado. Método, riesgo, remediación y controles.'
+  url: https://maxibarcia.github.io/posts/gestion-vulnerabilidades-ec2-produccion/
+  image: images/writeups/gestion-vulnerabilidades-ec2-produccion.jpg
+  image_alt: 'Report cover: vulnerability management on a production instance'
+  categories:
+  - soc
+  - blueteam
+  - hardening
+  tags:
+  - gestiondevulnerabilidades
+  - sca
+  - sast
+  - trivy
+  - semgrep
+  - hardening
+  - linux
+  - aws
+  - kernel
+  - patchmanagement
+  - livepatch
+  - cve
+  filters:
+  - SOC
+  - Linux
+  - CVE
+- title: 'Wazuh · Sysmon EID 10 sobre LSASS: triage L1 de un acceso a credenciales'
+  date: '2026-11-16'
+  description: 'Investigación completa de una alerta de nivel 10 en Wazuh: acceso con PROCESS_ALL_ACCESS a lsass.exe desde un binario con doble extensión ejecutado en una carpeta compartida, con dos CreateRemoteThread en el mismo milisegundo. Metodología, contraste FP/TP, veredicto y verificación de los datos.'
+  url: https://maxibarcia.github.io/posts/wazuh-sysmon-lsass-triage-l1/
+  image: images/writeups/wazuh-sysmon-lsass-triage-l1.jpg
+  image_alt: ''
+  categories:
+  - soc
+  - wazuh
+  - blueteam
+  tags:
+  - wazuh
+  - Sysmon
+  - LSASS
+  - CredentialAccess
+  - Triage
+  - ThreatHunting
+  - siem
+  - MITREATTACK
+  - BlueTeam
+  - dfir
+  - L1
+  filters:
+  - SOC
+  - Windows
+  - Active Directory
+- title: 'Proyecto JARVIS: Infraestructura de IA para un Laboratorio de Ciberseguridad'
+  date: '2026-11-08'
+  description: 'Diseño e implementación de una IA central (Claude Code) que administra un laboratorio de pentesting en VirtualBox: servidor MCP, SSH con mínimo privilegio, fronteras de confianza y modelo de amenazas.'
+  url: https://maxibarcia.github.io/posts/proyecto-jarvis-lab-ia/
+  image: images/writeups/proyecto-jarvis-lab-ia.svg
+  image_alt: ''
+  categories:
+  - proyectos
+  - ia
+  - homelab
+  tags:
+  - AI
+  - ClaudeCode
+  - MCP
+  - VirtualBox
+  - KaliLinux
+  - OpenSSH
+  - Hardening
+  - LeastPrivilege
+  - ThreatModeling
+  - Homelab
+  filters: []
+- title: 'Laboratorio SIEM Casero: Wazuh en Raspberry Pi 5'
+  date: '2026-08-31'
+  description: Guia completa para montar tu propio centro de operaciones de seguridad (SOC) en casa con Wazuh sobre Raspberry Pi 5, incluyendo simulacion de ataques y deteccion con MITRE ATT&CK.
+  url: https://maxibarcia.github.io/posts/project-wazuh-home-labs/
+  image: images/writeups/project-wazuh-home-labs.jpg
+  image_alt: Banner del proyecto - Laboratorio SIEM con Wazuh en Raspberry Pi 5
+  categories:
+  - ciberseguridad
+  - wazuh
+  - raspberry-pi
+  - siem
+  - homelab
+  tags:
+  - wazuh
+  - raspberry-pi-5
+  - siem
+  - soc
+  - elastic-stack
+  - docker
+  - arm64
+  - threat-hunting
+  - mitre-attack
+  - cybersecurity
+  filters:
+  - SOC
+- title: 'SOC Investigation: Process Injection (T1055) - randomfile.exe'
+  date: '2026-07-21'
+  description: 'Clasificación: Confidencial – Uso Interno ID de Incidente: IR-2026-0305-PROCINJ Fecha de Emisión del Reporte: 2026-03-05 Analista Responsable: Maxi — Threat Hunter / SOC Fuente de Datos: Splunk Enterprise...'
+  url: https://maxibarcia.github.io/posts/soc-incident-response-randomfile/
+  image: images/writeups/soc-incident-response-randomfile.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - ProcessInjection
+  - T1055
+  - WindowsForensics
+  - Sysmon
+  - Splunk
+  - ThreatHunting
+  - FilelessMalware
+  - C2
+  - CreateRemoteThread
+  filters:
+  - SOC
+- title: 'SOC - Investigación de Robo de Credenciales: LSASS Dump & DCSync'
+  date: '2026-07-13'
+  description: 'Analista: Maximiliano Barcia Fecha del informe: 13 de julio de 2026 Severidad: Alta / Crítica Estado: Cerrado, Contenido (entorno Sysmon + Splunk) Resumen Ejecutivo Durante la revisión proactiva de logs...'
+  url: https://maxibarcia.github.io/posts/soc-incident-response/
+  image: ''
+  image_alt: ''
+  categories: []
+  tags:
+  - ActiveDirectory
+  - Windows
+  - Splunk
+  - Sysmon
+  - ThreatHunting
+  - IncidentResponse
+  - SOC
+  - CredentialDumping
+  - LSASS
+  - DCSync
+  - MITREATTACK
+  - BlueTeam
+  filters:
+  - SOC
+  - Windows
+  - Active Directory
+- title: HTB - Cicada
+  date: '2026-06-18'
+  description: Resumen Ejecutivo Se realizó una prueba de penetración contra el entorno de Cicada Corp, un controlador de dominio Windows Server 2022 configurado con servicios Active Directory. El objetivo fue evaluar la...
+  url: https://maxibarcia.github.io/posts/htb-wirteup-cicada/
+  image: images/writeups/htb-wirteup-cicada.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - ActiveDirectory
+  - Windows
+  - SMB
+  - Kerberos
+  - WinRM
+  - Pentesting
+  - HTB
+  - SeBackupPrivilege
+  - Pass-the-Hash
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+- title: HTB - Buff
+  date: '2026-06-16'
+  description: Resumen Ejecutivo Se realizó un compromiso exitoso contra la máquina Buff de HackTheBox, un sistema Windows 10 Pro (x86) que expone los puertos 8080 (Apache/PHP) y 7680 (desconocido). El vector de entrada fue...
+  url: https://maxibarcia.github.io/posts/htb-wirteup-buff/
+  image: images/writeups/htb-wirteup-buff.jpg
+  image_alt: Buff - Máquina HTB Windows
+  categories: []
+  tags:
+  - Windows
+  - Apache
+  - PHP
+  - FileUpload
+  - RCE
+  - BufferOverflow
+  - PortForwarding
+  - Chisel
+  - HTB
+  filters:
+  - HTB
+  - Windows
+  - Web
+- title: HTB - Bounty
+  date: '2026-06-06'
+  description: HTB - Bounty 📊 Resumen Ejecutivo Se realizó un compromiso exitoso contra la máquina Bounty de HackTheBox, un sistema Windows Server 2008 R2 que expone únicamente el servicio HTTP (80) con IIS 7.5 ejecutando...
+  url: https://maxibarcia.github.io/posts/htb-bounty/
+  image: images/writeups/htb-bounty.jpg
+  image_alt: HTB Bounty Banner
+  categories: []
+  tags:
+  - Windows
+  - Web-Enumeration
+  - Fuzzing
+  - IIS
+  - ASP.NET
+  - File-Upload
+  - RCE
+  - web.config
+  - Privilege-Escalation
+  - SeImpersonatePrivilege
+  - JuicyPotato
+  filters:
+  - HTB
+  - Windows
+  - Web
+  - Privilege Escalation
+- title: HTB - Blue (MS17-010 EternalBlue)
+  date: '2026-06-01'
+  description: HTB - Blue (MS17-010 EternalBlue) Resumen Ejecutivo Se realizó un compromiso exitoso contra la máquina Blue de HackTheBox, un sistema Windows 7 Professional Service Pack 1 que expone el servicio SMB (puerto...
+  url: https://maxibarcia.github.io/posts/htb-blue/
+  image: images/writeups/htb-blue.jpg
+  image_alt: HTB Blue Banner
+  categories: []
+  tags:
+  - Windows
+  - SMB
+  - EternalBlue
+  - MS17-010
+  - Metasploit
+  - Credential-Dumping
+  - Mimikatz
+  - Python-Exploit
+  - Guest-Access
+  filters:
+  - HTB
+  - Windows
+- title: CI/CD - AutoVulnerabilities
+  date: '2026-06-01'
+  description: 'Nombre: AutoVulnerabilities / Verificador DNS Repositorio: https://github.com/maxibarciaklbrs/verificador-dominios Autor: maxibarciaklbrs Fecha: 2026-06-01 Resumen Ejecutivo Este documento detalla el proceso...'
+  url: https://maxibarcia.github.io/posts/proyecto-AutoScan-pymes/
+  image: images/writeups/proyecto-AutoScan-pymes.jpg
+  image_alt: AutoVulnerabilities - Plataforma de Escaneo de Vulnerabilidades
+  categories: []
+  tags:
+  - FastAPI
+  - Python
+  - Docker
+  - ZAP
+  - Security-Scanning
+  - DAST
+  - CI/CD
+  - GitHub-Actions
+  filters: []
+- title: HTB - Arctic
+  date: '2026-05-28'
+  description: Resumen Ejecutivo Se realizó un compromiso exitoso contra la máquina Arctic (IP 10.129.35.190), un sistema Windows que ejecuta Adobe ColdFusion 8 sobre JRun Web Server en el puerto 8500. El vector de entrada...
+  url: https://maxibarcia.github.io/posts/htb-wirteup-artic/
+  image: images/writeups/htb-wirteup-artic.jpg
+  image_alt: HTB Arctic Banner
+  categories: []
+  tags:
+  - Windows
+  - ColdFusion
+  - JRun
+  - Directory-Traversal
+  - SeImpersonatePrivilege
+  - JuicyPotato
+  - Token-Impersonation
+  - Privilege-Escalation
+  filters:
+  - HTB
+  - Windows
+  - Privilege Escalation
+- title: Android Malware C2 Laboratory - Technical Write-up
+  date: '2026-05-28'
+  description: Android Malware C2 Laboratory - Technical Write-up 📌 Índice Objetivo Componentes del Proyecto Configuración del Servidor C2 Desarrollo del Malware Android Configuración de Red y Conectividad Compilación e...
+  url: https://maxibarcia.github.io/posts/Android-Malware/
+  image: images/writeups/Android-Malware.jpg
+  image_alt: Android Malware C2 Laboratory Banner
+  categories:
+  - Laboratory
+  - Malware Analysis
+  tags:
+  - Android
+  - Malware
+  - C2
+  - Command-and-Control
+  - Flask
+  - Cybersecurity
+  - RedTeam
+  - BlueTeam
+  - Mobile-Security
+  - Persistence
+  - Evasion
+  filters:
+  - SOC
+- title: HTB - Admirer
+  date: '2026-05-11'
+  description: HTB - Admirer Resumen Ejecutivo Se realizó un compromiso exitoso contra la máquina Admirer de HackTheBox, un sistema Linux que expone los servicios FTP (21), SSH (22) y HTTP (80). El vector de entrada fue la...
+  url: https://maxibarcia.github.io/posts/htb-wirteup-admirer/
+  image: images/writeups/htb-wirteup-admirer.jpg
+  image_alt: HTB Admirer Banner
+  categories: []
+  tags:
+  - Linux
+  - Web-Enumeration
+  - Fuzzing
+  - Credential-Discovery
+  - MySQL
+  - Adminer
+  - PATH-Hijacking
+  - Python-Library-Hijacking
+  - Privilege-Escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: HTB - Active - AD, SMB
+  date: '2026-05-06'
+  description: 📊 Resumen Ejecutivo Compromiso del Domain Controller Active mediante enumeración SMB anónima, explotación de Group Policy Preferences (GPP) para extraer credenciales de SVC_TGS, y escalada a Domain Admin...
+  url: https://maxibarcia.github.io/posts/active-htb/
+  image: images/writeups/active-htb.jpg
+  image_alt: HTB Active Banner
+  categories: []
+  tags:
+  - Windows
+  - Active-Directory
+  - SMB-Enumeration
+  - GPP-Password
+  - Kerberoasting
+  - AS-REP-Roasting
+  - Group-Policy
+  - DNS-Admin
+  - Privilege-Escalation
+  filters:
+  - HTB
+  - Windows
+  - Privilege Escalation
+- title: HackMyVM - DC01
+  date: '2026-03-31'
+  description: DC01 de la plataforma HackMyVM, un controlador de dominio Windows Server 2022. A lo largo del camino, utilizaremos técnicas como enumeración SMB, RID brute force, password spraying, Kerberoasting, cracking de...
+  url: https://maxibarcia.github.io/posts/hackmyvm-dc01/
+  image: images/writeups/hackmyvm-dc01.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Windows
+  - Active-Directory
+  - SMB-Enumeration
+  - Kerberoasting
+  - Password-Spraying
+  - RID-Brute-Force
+  - Pass-the-Hash
+  - WinRM
+  - Privilege-Escalation
+  - Domain-Controller
+  filters:
+  - HackMyVM
+  - Windows
+  - Privilege Escalation
+- title: DockerLabs - Hackeando Minecraft
+  date: '2026-03-25'
+  description: Explotación de un backdoor en servidor Minecraft mediante plugin malicioso que permite ejecución remota de comandos como root.
+  url: https://maxibarcia.github.io/posts/dockerlabs-minecraft/
+  image: images/writeups/dockerlabs-minecraft.jpg
+  image_alt: DockerLabs - Hackeando Minecraft
+  categories:
+  - Write-up
+  - Privilege Escalation
+  - Laboratory
+  - dockerlabs
+  tags:
+  - nmap
+  - gobuster
+  - minecraft
+  - backdoor
+  - rce
+  - root
+  filters:
+  - DockerLabs
+  - Web
+  - Privilege Escalation
+- title: 'Integración Nmap-Wazuh: Detección Automatizada de Escaneos de Red'
+  date: '2026-03-19'
+  description: Guía completa para integrar Nmap con Wazuh y detectar escaneos de red automáticamente. Incluye scripts, reglas personalizadas y mapeo MITRE ATT&CK T1046.
+  url: https://maxibarcia.github.io/posts/integration-nmap-wazuh-siem/
+  image: images/writeups/integration-nmap-wazuh-siem.jpg
+  image_alt: Integración Nmap-Wazuh - Dashboard de alertas
+  categories:
+  - wazuh
+  - siem
+  - nmap
+  - threat-detection
+  - soc
+  tags:
+  - wazuh
+  - nmap
+  - siem
+  - threat-hunting
+  - mitre-attack
+  - python
+  - raspberry-pi
+  - security-monitoring
+  - network-scanning
+  - t1046
+  filters:
+  - SOC
+- title: 'Laboratorio SIEM Casero: Wazuh en Raspberry Pi 5'
+  date: '2026-03-09'
+  description: Guía completa para montar tu propio centro de operaciones de seguridad (SOC) en casa con Wazuh sobre Raspberry Pi 5, incluyendo simulación de ataques y detección con MITRE ATT&CK.
+  url: https://maxibarcia.github.io/posts/project-siem-in-pi5/
+  image: images/writeups/project-siem-in-pi5.jpg
+  image_alt: Banner del proyecto - Laboratorio SIEM con Wazuh en Raspberry Pi 5
+  categories:
+  - ciberseguridad
+  - wazuh
+  - raspberry-pi
+  - siem
+  - homelab
+  tags:
+  - wazuh
+  - raspberry-pi-5
+  - siem
+  - soc
+  - elastic-stack
+  - docker
+  - arm64
+  - threat-hunting
+  - mitre-attack
+  - cybersecurity
+  filters:
+  - SOC
+- title: Vulnyx - Blog
+  date: '2026-02-19'
+  description: 'Técnicas: Enumeración web con ffuf, descubrimiento de CMS Nibbleblog, exposición de archivos sensibles (users.xml, config.xml), fuerza bruta con Hydra a panel admin, bypass de subida de archivos con cabecera...'
+  url: https://maxibarcia.github.io/posts/vulnyx-blog/
+  image: images/writeups/vulnyx-blog.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Linux
+  - Web
+  - CMS
+  - Nibbleblog
+  - File-Upload-Bypass
+  - Remote-Code-Execution
+  - Brute-Force
+  - Credential-Attack
+  - Sudo-Misconfiguration
+  - Privilege-Escalation
+  - Post-Exploitation
+  filters:
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Vulnyx - Experience
+  date: '2026-02-05'
+  description: 'Técnicas: Enumeración SMB con Nmap scripts, detección de vulnerabilidades críticas (MS08-067, MS17-010 EternalBlue), explotación con Metasploit, obtención de shell como NT AUTHORITY\SYSTEM, hashdump con...'
+  url: https://maxibarcia.github.io/posts/vulnyx-experience/
+  image: images/writeups/vulnyx-experience.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Windows
+  - SMB
+  - SMB-Enumeration
+  - Remote-Code-Execution
+  - MS08-067
+  - MS17-010
+  - EternalBlue
+  - Post-Exploitation
+  - Vulnerability-Assessment
+  filters:
+  - Windows
+- title: HackMyVM - simple
+  date: '2026-02-05'
+  description: 'Técnicas: Enumeración SMB con crackmapexec, credenciales por defecto (bogo:bogo), extracción de credenciales desde logs SMB (marcos:SuperPassword), subida de webshell ASPX, ejecución remota vía UNC path con...'
+  url: https://maxibarcia.github.io/posts/hackmyvm-simple/
+  image: images/writeups/hackmyvm-simple.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Windows
+  - SMB-Enumeration
+  - Information-Leakage
+  - ASPX-WebShell
+  - NTLM-Reflection
+  - SeImpersonatePrivilege
+  - Privilege-Escalation
+  filters:
+  - HackMyVM
+  - Windows
+  - Web
+  - Privilege Escalation
+- title: HackMyVM - doc (write-up)
+  date: '2026-02-03'
+  description: 'Reconocimiento de NMAP Se inicia la fase de enumeración mediante un escaneo de puertos y servicios para identificar vectores de entrada. Análisis de Resultados: Al ingresar al servidor web, se detecta un panel...'
+  url: https://maxibarcia.github.io/posts/hackmyvm-doc-ejpt/
+  image: images/writeups/hackmyvm-doc-ejpt.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Linux
+  - Nginx
+  - SQL-Injection
+  - Authentication-Bypass
+  - RCE
+  - File-Upload-Bypass
+  filters:
+  - HackMyVM
+  - Linux
+  - Web
+- title: VulnHub - Symphonos 1 (wirte-up)
+  date: '2026-01-02'
+  description: Resumen Ejecutivo (Executive Summary) Symphonos 1 es una máquina de dificultad Easy-Media diseñada para poner a prueba la capacidad de enumeración multifactor y el encadenamiento de vulnerabilidades. El...
+  url: https://maxibarcia.github.io/posts/symphonos_1_/
+  image: images/writeups/symphonos_1_.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Linux
+  - SMB-Enumeration
+  - WordPress-Exploitation
+  - LFI
+  - SMTP-Poisoning
+  - Path-Hijacking
+  - Privilege-Escalation
+  filters:
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: DockerLabs - CrackOff - (write-up)
+  date: '2025-12-21'
+  description: 'Executive Summary (Resumen Ejecutivo) Resumen Ejecutivo: Compromiso Total (Root) - CrackOff Estado: CRÍTICO Objetivo: Servidor CrackOff (172.17.0.2) Resultado: Control total del servidor y acceso a datos...'
+  url: https://maxibarcia.github.io/posts/dockerlabs-crackoff/
+  image: images/writeups/dockerlabs-crackoff.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Linux
+  - SQLi
+  - Tomcat-Exploitation
+  - Chisel
+  - Port-Forwarding
+  - KeePass-Cracking
+  - Privilege-Escalation
+  - Custom-Script-Exploit
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Explotación Windows - Escalada de Privilegios y Meterpreter
+  date: '2025-12-09'
+  description: 'Metasploit Post-Explotación en Windows: Escalada y Volcado de Credenciales Ficha Técnica y Reconocimiento Inicial Fase de Explotación y Acceso Inicial El objetivo fue comprometido usando una vulnerabilidad de...'
+  url: https://maxibarcia.github.io/posts/htb-academy-metasploit/
+  image: images/writeups/htb-academy-metasploit.jpg
+  image_alt: ''
+  categories: []
+  tags:
+  - Metasploit
+  - Meterpreter
+  - PostExplotacion
+  - Windows
+  - EscaladaDePrivilegios
+  - Hashdump
+  - Kiwi
+  filters:
+  - HTB
+  - Windows
+  - Privilege Escalation
+- title: NorC - Hard - DockerLabs
+  date: '2025-11-07'
+  description: Test your skills in Wordpress enumeration, SQL Injection exploitation, and capabilities abuse to defeat NorC.
+  url: https://maxibarcia.github.io/norc-dockerlabs-writeup/
+  image: images/writeups/CTF-Norc-Hard-DockerLabs.jpg
+  image_alt: ''
+  categories:
+  - writeup
+  - dockerlabs
+  tags:
+  - linux
+  - hard
+  - dockerlabs
+  - fuzzing_web
+  - sqli
+  - sqli_blind
+  - data_leaks
+  - wordpress
+  - cron_abuse
+  - rce
+  - cve
+  - interactive_tty
+  - capabilities
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  - CVE-2023-6063
+  - command_injection
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Análisis Exhaustivo de Seguridad en Aplicaciones Android (APKs) - Riesgos OWASP Mobile Top 10
+  date: '2025-11-07'
+  description: Reporte detallado del análisis de vulnerabilidades realizado sobre tres tipos de aplicaciones Android (.apk) —oficial, no oficial y deliberadamente vulnerable—. Se aplica la metodología de análisis estático (MobSF, JADX) y dinámico (Drozer, Burp Suite) para identificar y explotar riesgos críticos del OWASP Mobile Top 10 (M4, M3, M9).
+  url: https://maxibarcia.github.io/posts/Atrium-Analisis/
+  image: ''
+  image_alt: ''
+  categories:
+  - Seguridad Móvil
+  - Análisis de Vulnerabilidades
+  - Reporte
+  - Laboratorio
+  tags:
+  - owasp-mobile
+  - android
+  - apk
+  - mobsF
+  - drozer
+  - burp-suite
+  - analisis-estatico
+  - analisis-dinamico
+  - M4-insegura
+  - M3-comunicacion
+  filters: []
+- title: Phishing Incident - Invent S.L. - Australia Branch
+  date: '2025-10-08'
+  description: Detailed forensic report.
+  url: https://maxibarcia.github.io/posts/Proyect-Forensic-Analyst/
+  image: ''
+  image_alt: ''
+  categories:
+  - Forensics
+  - Incident Response
+  - Report
+  - Laboratory
+  tags:
+  - phishing
+  - exfiltration
+  - pcap
+  - incident-response
+  - microsoft-365
+  - ioc
+  - pastebin
+  - c2
+  - 2fa
+  - mitigation
+  filters:
+  - SOC
+- title: Samba-Dance Lab - Access Privilege Escalation (SSH/SMB)
+  date: '2025-09-25'
+  description: Documentation of the manual exploitation of the Samba-Dance Docker labs.
+  url: https://maxibarcia.github.io/posts/Dance-Samba-DockerLabs/
+  image: images/writeups/Dance-Samba-DockerLabs.jpg
+  image_alt: ''
+  categories:
+  - Write-up
+  - Privilege Escalation
+  - Laboratory
+  - dockerlabs
+  tags:
+  - nmap
+  - hydra
+  - smbmap
+  - ssh
+  - samba
+  - rsa-injection
+  - sudoers
+  - docker
+  filters:
+  - DockerLabs
+  - Privilege Escalation
+- title: WackoPicko - Secure Development Final Project
+  date: '2025-09-11'
+  description: Comprehensive analysis and manual exploitation of vulnerabilities in the WackoPicko web.
+  url: https://maxibarcia.github.io/posts/Atrium-Desarrollo/
+  image: ''
+  image_alt: ''
+  categories:
+  - Write-up
+  - Web Security
+  - Laboratory
+  tags:
+  - methodology
+  - SQLi
+  - XSS
+  - LFI
+  - RCE
+  - brute-force
+  - BurpSuite
+  - Hydra
+  - security
+  - docker
+  filters:
+  - Web
+- title: SSTILabs - SSTI Vulnerability Analysis and Exploitation
+  date: '2025-09-04'
+  description: Analysis and exploitation of the Server-Side Template Injection (SSTI).
+  url: https://maxibarcia.github.io/posts/SSTI-Labs/
+  image: ''
+  image_alt: ''
+  categories:
+  - Write-up
+  - Hacking Web
+  - Laboratory
+  tags:
+  - methodology
+  - ssti
+  - jinja2
+  - rce
+  - security
+  filters:
+  - Web
+- title: DVWA - XSS (Reflected)
+  date: '2025-08-28'
+  description: Analysis and exploitation of the XSS (Reflected) vulnerability on DVWA's diferent difficulty level.
+  url: https://maxibarcia.github.io/posts/DVWA-XSS/
+  image: ''
+  image_alt: ''
+  categories:
+  - Write-up
+  - Hacking Web
+  - Laboratory
+  tags:
+  - methodology
+  - dvwa
+  - xss
+  - reflected-xss
+  - Low
+  - Medium
+  - Hard
+  - Impossible
+  - xss-cookie
+  filters:
+  - Web
+- title: Atrium - Final Project
+  date: '2025-07-24'
+  description: A detailed report on the final project for the Atrium Cybersecurity Master, covering reconnaissance, exploitation, and privilege escalation on a vulnerable machine.
+  url: https://maxibarcia.github.io/posts/atrium-proyect/
+  image: ''
+  image_alt: ''
+  categories:
+  - Report
+  - Ethical-Hacking
+  - Write-up
+  tags:
+  - pentesting
+  - cybersecurity
+  - metasploit
+  - RCE
+  - Hacking-WEB
+  filters:
+  - Web
+- title: Checker
+  date: '2025-06-03'
+  description: Checker es una máquina Linux de dificultad alta que ejecuta Teampass y Bookstack en puertos separados. La versión de Teampass presenta una vulnerabilidad de SQL injection (CVE-2023-1545) que puede explotarse para obtener hashes de contraseñas de usuarios. Al crackear estos hashes, se obtiene la contraseña del usuario bob en Teampass. Al iniciar sesión en Teampass, se revelan credenciales tanto para el usuario bob de Bookstack como para el usuario reader por SSH. Al intentar conectarse por SSH como reader, se observa que está habilitada la autenticación de dos factores (2FA). Mientras tanto, la versión de Bookstack es vulnerable a CVE-2023-6199, una falla de lectura de archivos locales mediante Blind SSRF, que se puede explotar para recuperar la clave secreta de 2FA asociada a la cuenta SSH del usuario reader, permitiendo un inicio de sesión exitoso. Para la escalada de privilegios a root, se realiza reverse engineering sobre un binario, identificando una vulnerabilidad de
+    command injection, la cual se explota mediante un script personalizado.
+  url: https://maxibarcia.github.io/posts/htb-writeup-checker/
+  image: images/writeups/htb-writeup-checker.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - http
+  - cve
+  - sqli_blind
+  - ssrf
+  - data_leaks
+  - php
+  - 2FA
+  - arbitrary_file_read
+  - password_attacks
+  - reverse_engineering
+  - sudo_abuse
+  - suid
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Upload
+  date: '2025-06-02'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-upload/
+  image: images/writeups/dockerlabs-writeup-upload.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - php
+  - rce
+  - interactive_tty
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Move
+  date: '2025-06-02'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-move/
+  image: images/writeups/dockerlabs-writeup-move.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - ftp
+  - ssh
+  - http
+  - php
+  - arbitrary_file_read
+  - path_traversal
+  - fuzzing_web
+  - cve
+  - sudo_abuse
+  - os_command_injection
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Candy
+  date: '2025-06-02'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-candy/
+  image: images/writeups/dockerlabs-writeup-candy.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - php
+  - data_leaks
+  - rce
+  - interactive_tty
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - data_leak_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Pequeñas-Mentirosas
+  date: '2025-05-30'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-pequenas-mentirosas/
+  image: images/writeups/dockerlabs-writeup-pequenas-mentirosas.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - ssh
+  - http
+  - data_leaks
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - data_leak_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Privilege Escalation
+- title: NodeClimb
+  date: '2025-05-30'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-nodeclimb/
+  image: images/writeups/dockerlabs-writeup-nodeclimb.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - ftp
+  - ssh
+  - password_attacks
+  - misconfigurations
+  - sudo_abuse
+  - java_script
+  - information_gathering
+  - misconfiguration_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Privilege Escalation
+- title: Library
+  date: '2025-05-30'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-library/
+  image: images/writeups/dockerlabs-writeup-library.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - fuzzing_web
+  - data_leaks
+  - sudo_abuse
+  - python_library_hijacking
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: ConsoleLog
+  date: '2025-05-30'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-consolelog/
+  image: images/writeups/dockerlabs-writeup-consolelog.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - ssh
+  - data_leaks
+  - java_script
+  - fuzzing_web
+  - password_attacks
+  - sudo_abuse
+  - suid
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Spookifier
+  date: '2025-05-14'
+  description: There's a new trend of an application that generates a spooky name for you. Users of that application later discovered that their real names were also magically changed, causing havoc in their life. Could you help bring down this application?
+  url: https://maxibarcia.github.io/posts/htb-writeup-spookifier/
+  image: images/writeups/htb-writeup-spookifier.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Challenges
+  tags:
+  - hack_the_box
+  - ssti
+  - arbitrary_file_read
+  - web_analysis
+  - vulnerability_exploitation
+  filters:
+  - HTB
+  - Web
+- title: OnlyHacks
+  date: '2025-05-14'
+  description: Dating and matching can be exciting especially during Valentine's, but it’s important to stay vigilant for impostors. Can you help identify possible frauds?
+  url: https://maxibarcia.github.io/posts/htb-writeup-onlyhacks/
+  image: images/writeups/htb-writeup-onlyhacks.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Challenges
+  tags:
+  - hack_the_box
+  - xss
+  - devtools
+  - cookie_hijacking
+  - web_analysis
+  - vulnerability_exploitation
+  filters:
+  - HTB
+  - Web
+- title: Flag Command
+  date: '2025-05-14'
+  description: Embark on the "Dimensional Escape Quest" where you wake up in a mysterious forest maze that's not quite of this world. Navigate singing squirrels, mischievous nymphs, and grumpy wizards in a whimsical labyrinth that may lead to otherworldly surprises. Will you conquer the enchanted maze or find yourself lost in a different dimension of magical challenges? The journey unfolds in this mystical escape!
+  url: https://maxibarcia.github.io/posts/htb-writeup-flagcommand/
+  image: images/writeups/htb-writeup-flagcommand.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Challenges
+  tags:
+  - hack_the_box
+  - misconfigurations
+  - api
+  - devtools
+  - web_analysis
+  - misconfiguration_exploitation
+  filters:
+  - HTB
+  - Web
+- title: Haze
+  date: '2025-05-13'
+  description: Haze está basada en una instancia de Splunk Enterprise. El punto de partida es la explotación de una vulnerabilidad de directory traversal / file read en Splunk, que permite filtrar archivos de configuración que contienen contraseñas cifradas. Luego se extrae la clave de cifrado y se descifran esas contraseñas, encontrando una que es reutilizada por un usuario. Ese primer usuario tiene acceso limitado, pero mediante password spraying se descubre que otro usuario utiliza la misma contraseña. Este segundo usuario puede abusar de ciertos Windows ACLs para acceder a la contraseña de una gMSA (Group Managed Service Account). Con esa cuenta, se obtiene una Shadow Credential para escalar a otro usuario. Desde allí, se accede a un archivo de respaldo de Splunk y se encuentran contraseñas antiguas que aún funcionan para la cuenta admin en el panel web de Splunk. Se carga una aplicación maliciosa de Splunk para obtener una shell como el siguiente usuario. Esa shell tiene el privilegio
+    SeImpersonatePrivilege, que se aprovecha usando GodPotato para obtener acceso como NT AUTHORITY\SYSTEM.
+  url: https://maxibarcia.github.io/posts/htb-writeup-haze/
+  image: images/writeups/htb-writeup-haze.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - hack_the_box
+  - windows
+  - path_traversal
+  - insufficiently_protected_credentials
+  - incorrect_privilege_assignment
+  - insecure_storage_of_sensitive_information
+  - xml_injection
+  - code_injection
+  - access_token_manipulation
+  - account_discovery
+  - account_manipulation
+  - active_scanning
+  - additional_local_or_domain_groups
+  - brute_force
+  - ccache_files
+  - command_and_scripting_interpreter
+  - credential_access
+  - credentials_in_files
+  - defense_evasion
+  - discovery
+  - domain_account
+  - domain_groups
+  - domain_or_tenant_policy_modification
+  - execution
+  - exploit_public-facing_application
+  - gather_victim_host_information
+  - group_policy_modification
+  - initial_access
+  - lateral_movement
+  - make_and_impersonate_token
+  - pass_the_hash
+  - pass_the_ticket
+  - password_cracking
+  - password_spraying
+  - permission_groups_discovery
+  - persistence
+  - powershell
+  - private_keys
+  - privilege_escalation
+  - reconnaissance
+  - remote_services
+  - scanning_ip_blocks
+  - search_victim-owned_websites
+  - software
+  - steal_or_forge_authentication_certificates
+  - steal_or_forge_kerberos_tickets
+  - system_owner/user_discovery
+  - unsecured_credentials
+  - use_alternate_authentication_material
+  - vulnerability_scanning
+  - windows_remote_management
+  - command_and_control
+  - ingress_tool_transfer
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+  - Web
+  - Privilege Escalation
+- title: WhereIsMyWebShell
+  date: '2025-04-30'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-whereismywebshell/
+  image: images/writeups/dockerlabs-writeup-whereismywebshell.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - data_leaks
+  - fuzzing_web
+  - interactive_tty
+  - php
+  - rce
+  - information_gathering
+  - web_analysis
+  - foothold
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: BaluFood
+  date: '2025-04-29'
+  description: Página web de un restaurante con data leakage y escalada de privilegios en linux con user pivoting.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-balufood/
+  image: images/writeups/dockerlabs-writeup-balufood.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - ssh
+  - upnp
+  - data_leaks
+  - misconfigurations
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Strutted
+  date: '2025-04-27'
+  description: Strutted es una máquina Linux de dificultad media que presenta un sitio web de una empresa que ofrece soluciones de alojamiento de imágenes. El sitio proporciona un contenedor Docker con una versión de Apache Struts vulnerable a CVE-2024-53677, lo que permite obtener acceso inicial al sistema. Una enumeración más profunda revela el archivo tomcat-users.xml con una contraseña en texto plano que se utiliza para autenticarse como james. Para escalar privilegios, se abusa de tcpdump al ejecutarse con sudo para crear una copia del binario de bash con el bit SUID activado, lo que permite obtener una shell como root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-strutted/
+  image: images/writeups/htb-writeup-strutted.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - http
+  - cve
+  - path_traversal
+  - rce
+  - interactive_tty
+  - data_leaks
+  - sudo_abuse
+  - suid
+  - information_gathering
+  - web_analysis
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Support
+  date: '2025-04-07'
+  description: Support es una máquina Windows de dificultad fácil que presenta un recurso compartido SMB con autenticación anónima habilitada. Tras conectarse al recurso, se descubre un archivo ejecutable que se utiliza para consultar el servidor LDAP de la máquina en busca de usuarios disponibles. Mediante reverse engineering, análisis de red o emulación, se identifica la contraseña que el binario utiliza para hacer bind al servidor LDAP, lo que permite realizar consultas adicionales. En la lista de usuarios se identifica un usuario llamado support, y en el campo info se encuentra su contraseña, lo que permite establecer una conexión WinRM con la máquina. Una vez dentro, se puede recolectar información del dominio usando SharpHound, y BloodHound revela que el grupo Shared Support Accounts, al que pertenece el usuario support, tiene privilegios GenericAll sobre el Domain Controller. Se lleva a cabo un ataque de Resource Based Constrained Delegation, y se obtiene una shell como NT AUTHORITY\SYSTEM.
+  url: https://maxibarcia.github.io/posts/htb-writeup-support/
+  image: images/writeups/htb-writeup-support.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - windows
+  - hack_the_box
+  - tcp
+  - dns
+  - smb
+  - kerberos
+  - ldap
+  - winrm
+  - misconfigurations
+  - debugging
+  - resource_based_constrained_delegation
+  - tgs
+  - information_gathering
+  - vulnerability_exploitation
+  - active_directory_enumeration
+  - active_directory_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+  - Privilege Escalation
+- title: SpookyPass
+  date: '2025-03-30'
+  description: All the coolest ghosts in town are going to a Haunted Houseparty - can you prove you deserve to get in?
+  url: https://maxibarcia.github.io/posts/htb-writeup-spookypass/
+  image: images/writeups/htb-writeup-spookypass.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Challenges
+  tags:
+  - hack_the_box
+  - reversing
+  - reverse_engineering
+  - information_gathering
+  - misconfiguration_exploitation
+  filters:
+  - HTB
+- title: BigBang
+  date: '2025-03-22'
+  description: BigBang es una máquina Linux de dificultad dificil que involucra un sitio de WordPress con el plugin BuddyForms, comenzando con la investigación de la CVE-2023-26326, que permite subir un archivo polyglot PHAR/GIF. Aunque esto no funciona de inmediato, proporciona información útil sobre cómo se leen los archivos GIF, lo cual puede reutilizarse para acceder a archivos locales. Aprovechando una herramienta basada en filtros de PHP, se explota esto para leer archivos arbitrarios y utilizar la información obtenida para desencadenar la CVE-2024-2961, una vulnerabilidad en Glibc que permite ejecución remota de código. Tras obtener acceso, se localizan las credenciales de la base de datos de WordPress en los archivos de configuración. La base de datos contiene hashes de contraseñas que pueden romperse para recuperar la contraseña del usuario shawking. Una enumeración adicional de archivos revela la base de datos de Grafana, que también contiene hashes de contraseñas de usuarios,
+    los cuales pueden romperse para obtener la contraseña del usuario developer. Para la escalada de privilegios, se analiza una aplicación de Android presente en el directorio home del usuario developer, se examina su API y se explota una inyección de comandos en una de sus funciones para obtener acceso a nivel root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-bigbang/
+  image: images/writeups/htb-writeup-bigbang.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - http
+  - ssh
+  - wordpress
+  - php
+  - cve
+  - insecure_deserialization
+  - rce
+  - interactive_tty
+  - password_attacks
+  - port_forwarding
+  - fuzzing_web
+  - apk
+  - api
+  - os_command_injection
+  - rfi
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - lateral_movement
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: THLCPPT_V16
+  date: '2025-03-20'
+  description: La seguridad ofensiva es la adrenalina pura del mundo cibernético. Enfréntate a sistemas desafiantes, explora vulnerabilidades y despliega tácticas de hacking para descubrir brechas antes que los malos. ¡Cada reto en una plataforma de CTF es una oportunidad para afilar tus habilidades y dominar el arte del ataque!
+  url: https://maxibarcia.github.io/posts/thl-writeup-thlcpptv16/
+  image: images/writeups/thl-writeup-thlcpptv16.jpg
+  image_alt: ''
+  categories:
+  - The_Hackers_Labs
+  tags:
+  - linux
+  - the_hackers_labs
+  - ssh
+  - http
+  - tcp
+  - wordpress
+  - sqli_blind
+  - cve
+  - password_attacks
+  - arbitrary_file_read
+  - data_leaks
+  - sudo_abuse
+  - suid
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - foothold
+  - escaping_docker
+  - lateral_movement
+  - pivoting
+  - privilege_escalation
+  filters:
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Dog
+  date: '2025-03-14'
+  description: Dog es una máquina Linux de dificultad fácil que permite acceder a información sensible a través de un repositorio git expuesto, lo que conduce a la filtración de credenciales para obtener acceso como administrador a BackdropCMS. Con privilegios de administrador, el atacante puede explotar una vulnerabilidad de Remote Code Execution subiendo un archivo comprimido malicioso que contiene una backdoor en PHP, logrando así un acceso inicial al sistema. La cuenta de usuario johncusack reutiliza la misma contraseña que la de BackdropCMS. Tras comprometer esta cuenta, se descubre que el usuario puede ejecutar el binario bee con privilegios de sudo, lo que permite escalar privilegios y obtener acceso como usuario root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-dog/
+  image: images/writeups/htb-writeup-dog.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - hack_the_box
+  - linux
+  - exposure_of_information_through_directory_listing
+  - insecure_storage_of_sensitive_information
+  - use_of_hard_coded_credentials
+  - code_injection
+  - incorrect_privilege_assignment
+  - reconnaissance
+  - active_scanning
+  - scanning_ip_blocks
+  - vulnerability_scanning
+  - gather_victim_host_information
+  - software
+  - search_victim-owned_websites
+  - collection
+  - data_from_information_repositories
+  - code_repositories
+  - credential_access
+  - unsecured_credentials
+  - credentials_in_files
+  - valid_accounts
+  - initial_access
+  - exploit_public-facing_application
+  - execution
+  - command_and_scripting_interpreter
+  - lateral_movement
+  - unix_shell
+  - discovery
+  - account_discovery
+  - local_account
+  - brute_force
+  - credential_stuffing
+  - remote_services
+  - ssh
+  - privilege_escalation
+  - system_owner/user_discovery
+  - abuse_elevation_control_mechanism
+  - sudo_and_sudo_caching
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Backfire
+  date: '2025-03-14'
+  description: Backfire es una máquina de dificultad media que comienza con un servidor Havoc C2 expuesto, donde el atacante explota una vulnerabilidad de Server Side Request Forgery (SSRF) para establecer un canal de comunicación con la WebSocket API de Havoc e inyectar comandos maliciosos, logrando ejecución remota de código durante el proceso de compilación del payload. Una vez obtenido el acceso inicial, se identifica otro servidor de Command and Control ejecutándose localmente llamado Hardhat. Al ser de código abierto, el atacante genera un token JWT utilizando la clave secreta predeterminada codificada en el código fuente. La cuenta comprometida tiene permisos para ejecutar iptables e iptables-save, lo que permite una escalada de privilegios mediante escritura arbitraria de archivos.
+  url: https://maxibarcia.github.io/posts/htb-writeup-backfire/
+  image: images/writeups/htb-writeup-backfire.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - http
+  - https
+  - ssrf
+  - rce
+  - misconfigurations
+  - cve
+  - data_leaks
+  - port_forwarding
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Smashing
+  date: '2025-03-10'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-smashing/
+  image: images/writeups/dockerlabs-writeup-smashing.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - api
+  - fuzzing_web
+  - insecure_deserialization
+  - password_attacks
+  - buffer_overflow
+  - sudo_abuse
+  - interactive_tty
+  - idor
+  - os_command_injection
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Unrecover - (Dockerlabs) - Medium
+  date: '2025-03-08'
+  description: Haz uso de fuerza bruta y análisis de archivos para comprometer vencer Unrecover.
+  url: https://maxibarcia.github.io/Unrecover-Dockerlabs-Writeup/
+  image: ''
+  image_alt: ''
+  categories:
+  - writeup
+  - hacking
+  - dockerlabs
+  tags:
+  - Linux
+  - Medium
+  - Hash Cracking
+  - MySQL
+  filters:
+  - DockerLabs
+  - Linux
+- title: Offensive
+  date: '2025-03-07'
+  description: La seguridad ofensiva es la adrenalina pura del mundo cibernético. Enfréntate a sistemas desafiantes, explora vulnerabilidades y despliega tácticas de hacking para descubrir brechas antes que los malos. ¡Cada reto en una plataforma de CTF es una oportunidad para afilar tus habilidades y dominar el arte del ataque!
+  url: https://maxibarcia.github.io/posts/thl-writeup-offensive/
+  image: images/writeups/thl-writeup-offensive.jpg
+  image_alt: ''
+  categories:
+  - The_Hackers_Labs
+  tags:
+  - linux
+  - the_hackers_labs
+  - tcp
+  - ssh
+  - http
+  - wordpress
+  - fuzzing_web
+  - steganography
+  - misconfigurations
+  - os_command_injection
+  - rce
+  - interactive_tty
+  - port_forwarding
+  - password_attacks
+  - suid
+  - path_hijacking
+  - information_gathering
+  - web_analysis
+  - misconfiguration_exploitation
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Movile Phone
+  date: '2025-03-06'
+  description: ¡Explora el emocionante mundo del hacking en Android en nuestra plataforma de CTFs y retos! Desafía las vulnerabilidades en el sistema operativo móvil más utilizado, utiliza herramientas especializadas y aplica técnicas avanzadas para comprometer y manipular dispositivos Android. Cada reto te permitirá mejorar tus habilidades en explotación de aplicaciones móviles y control de sistemas Android. ¡Acepta el desafío, demuestra tu destreza y domina el arte de la seguridad en Android!
+  url: https://maxibarcia.github.io/posts/thl-writeup-movilephone/
+  image: images/writeups/thl-writeup-movilephone.jpg
+  image_alt: ''
+  categories:
+  - The_Hackers_Labs
+  tags:
+  - android
+  - the_hackers_labs
+  - adb
+  - tcp
+  - privilege_escalation
+  filters:
+  - Privilege Escalation
+- title: Titanic
+  date: '2025-02-18'
+  description: Titanic es una máquina Linux de dificultad fácil que ejecuta un servidor Apache escuchando en el puerto 80. El sitio web en ese puerto promociona los servicios del legendario barco Titanic y permite a los usuarios reservar viajes. Tras realizar fuzzing, se identifica un segundo vHost que apunta a un servidor Gitea. Este servidor permite el registro de nuevos usuarios, y al explorar los repositorios disponibles, se encuentra información relevante, incluyendo la ubicación de una carpeta de datos de Gitea montada, que está siendo utilizada por un contenedor Docker. De vuelta al sitio original, se descubre que la funcionalidad de reservas es vulnerable a un exploit de lectura arbitraria de archivos. Combinando esta vulnerabilidad con la ruta identificada en Gitea, es posible descargar localmente la base de datos SQLite de Gitea. Esta base contiene credenciales hasheadas del usuario developer, las cuales pueden ser crackeadas. Con esas credenciales, se puede acceder al sistema
+    remoto mediante SSH. La enumeración del sistema de archivos revela un script en el directorio /opt/scripts que se ejecuta cada minuto. Este script utiliza el binario magick para procesar imágenes específicas. La versión de magick presente es vulnerable a una vulnerabilidad de ejecución arbitraria de código, identificada como CVE-2024-41817. La explotación exitosa de esta vulnerabilidad permite escalar privilegios y obtener acceso como usuario root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-titanic/
+  image: images/writeups/htb-writeup-titanic.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - http
+  - lfi
+  - data_leaks
+  - arbitrary_file_read
+  - fuzzing_web
+  - git
+  - password_attacks
+  - cve
+  - arbitrary_code_execution
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Tproot
+  date: '2025-02-14'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-tproot/
+  image: images/writeups/dockerlabs-writeup-tproot.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ftp
+  - http
+  - tcp
+  - cve
+  - metasploit
+  - information_gathering
+  - cve_exploitation
+  filters:
+  - DockerLabs
+  - Linux
+  - CVE
+- title: Certified
+  date: '2025-02-11'
+  description: Certified es una máquina Windows de dificultad media diseñada para un supuesto escenario de vulneración, donde se proporcionan las credenciales de un usuario con pocos privilegios. Para acceder a la cuenta management_svc, se enumeran las ACL (Listas de Control de Acceso) de los objetos privilegiados, lo que nos lleva a descubrir que judith.mader, que tiene la ACL de propietario de escritura en el grupo de administración, tiene GenericWrite en la cuenta management_svc, donde finalmente podemos autenticarnos en el objetivo mediante WinRM, obteniendo el indicador de usuario. Se requiere la explotación del Servicio de Certificados de Active Directory (ADCS) para acceder a la cuenta de administrador mediante el uso indebido de credenciales shadow y ESC9.
+  url: https://maxibarcia.github.io/posts/htb-writeup-certified/
+  image: images/writeups/htb-writeup-certified.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - windows
+  - hack_the_box
+  - tcp
+  - dns
+  - smb
+  - kerberos
+  - ldap
+  - winrm
+  - sid_enum
+  - access_control_list
+  - shadow_credentials_attack
+  - tgt
+  - unpac_the_hash
+  - pass_the_hash
+  - adcs_abuse
+  - hash_dumping
+  - information_gathering
+  - active_directory_enumeration
+  - active_directory_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+  - Privilege Escalation
+- title: Administrator
+  date: '2025-02-10'
+  description: Administrator es una máquina Windows de dificultad media, diseñada en torno a un escenario de compromiso de dominio, donde se proporcionan credenciales para un usuario de bajos privilegios. Para obtener acceso a la cuenta Michael, se enumeran los ACL (listas de control de acceso) sobre objetos privilegiados, lo que nos lleva a descubrir que el usuario Olivia tiene permisos Genericall sobre Michael, lo que nos permite reiniciar su contraseña. Con el acceso como Michael, se revela que puede forzar un cambio de contraseña en el usuario Benjamin, cuya contraseña se restablece. Esto otorga acceso a FTP, donde se descubre un archivo backup.psafe3, el cual es descifrado y revela credenciales de varios usuarios. Estas credenciales se "rocían" en todo el dominio, revelando credenciales válidas para el usuario Emily. Una enumeración adicional muestra que Emily tiene permisos de genicWrite sobre el usuario Ethan, lo que nos permite realizar un ataque kerberoasting. El hash recuperado
+    es crackeado y revela credenciales válidas para Ethan, quien se encuentra que tiene derechos DCSYNC en última instancia, lo que permite la recuperación del hash de la cuenta Administrator y el compromiso completo del dominio.
+  url: https://maxibarcia.github.io/posts/htb-writeup-administrator/
+  image: images/writeups/htb-writeup-administrator.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - windows
+  - hack_the_box
+  - tcp
+  - ftp
+  - dns
+  - smb
+  - kerberos
+  - ldap
+  - winrm
+  - active_directory
+  - access_control_list
+  - password_attacks
+  - targeted_kerberoast_attack
+  - dcsync_attack
+  - tgs
+  - information_gathering
+  - active_directory_enumeration
+  - active_directory_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+  - Privilege Escalation
+- title: Heal
+  date: '2025-02-09'
+  description: Heal es una máquina Linux de dificultad media que presenta un sitio web vulnerable a lectura arbitraria de archivos, lo que permite extraer credenciales sensibles. El servidor también aloja una instancia de LimeSurvey, donde las credenciales filtradas pueden utilizarse para iniciar sesión como administrador. Dado que los administradores pueden subir plugins, se puede aprovechar esta funcionalidad para cargar un plugin malicioso y obtener una reverse shell como el usuario www-data. Una enumeración adicional revela la contraseña de la base de datos de LimeSurvey, que es reutilizada por el usuario del sistema ron, lo que permite escalar el acceso. El servidor también ejecuta una instancia local del Consul Agent como root. Registrando un servicio malicioso a través de la API de Consul, se puede escalar privilegios y obtener acceso como root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-heal/
+  image: images/writeups/htb-writeup-heal.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - http
+  - devtools
+  - arbitrary_file_read
+  - path_traversal
+  - php
+  - cve
+  - fuzzing_web
+  - rce
+  - password_attacks
+  - interactive_tty
+  - data_leaks
+  - port_forwarding
+  - api
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - cve_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Cat
+  date: '2025-02-08'
+  description: Cat es una máquina Linux de dificultad media que presenta una aplicación web en PHP vulnerable a Cross-Site Scripting (XSS), el cual puede ser desencadenado mediante un evento onerror para evadir los filtros de seguridad de la aplicación. Aprovechando esta vulnerabilidad XSS, es posible realizar un robo de cookies (cookie hijacking) y obtener la cookie de un administrador para escalar privilegios dentro de la aplicación. Una vez con privilegios elevados, se puede explotar una SQL Injection en una base de datos SQLite para lograr Remote Code Execution (RCE) al almacenar una webshell maliciosa directamente en la base de datos. Con acceso a la base de datos interna de la aplicación, se recupera una contraseña hasheada que, al ser crackeada, permite autenticarse como un usuario con pertenencia a un grupo que tiene permisos para leer los registros del servidor. Estos logs filtran una contraseña en texto claro de un usuario con acceso a una instancia interna de Gitea en su versión
+    1.22.0, la cual es vulnerable a una vulnerabilidad XSS identificada como CVE-2024-6886 debido a una sanitización incorrecta de entradas. Al explotar CVE-2024-6886, se logra leer un repositorio privado de Gitea que contiene credenciales del usuario root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-cat/
+  image: images/writeups/htb-writeup-cat.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - hack_the_box
+  - linux
+  - exposure_of_information_through_directory_listing
+  - cross_site_scripting
+  - sql_injection
+  - code_injection
+  - use_of_weak_hash
+  - weak_password_requirements
+  - insertion_of_sensitive_information_into_log_file
+  - reconnaissance
+  - active_scanning
+  - scanning_ip_blocks
+  - vulnerability_scanning
+  - gather_victim_host_information
+  - software
+  - search_victim-owned_websites
+  - wordlist_scanning
+  - discovery
+  - data_from_information_repositories
+  - code_repositories
+  - initial_access
+  - exploit_public-facing_application
+  - execution
+  - command_and_scripting_interpreter
+  - javascript
+  - credential_access
+  - steal_web_session_cookie
+  - defense_evasion
+  - use_alternate_authentication_material
+  - web_session_cookie
+  - brute_force
+  - password_cracking
+  - remote_services
+  - ssh
+  - lateral_movement
+  - account_discovery
+  - local_account
+  - file_and_directory_discovery
+  - unsecured_credentials
+  - credentials_in_files
+  - privilege_escalation
+  - collection
+  - email_collection
+  - local_email_collection
+  - network_service_discovery
+  - command_and_control
+  - protocol_tunneling
+  - exploitation_for_client_execution
+  - phishing
+  - spearphishing_link
+  - exfiltration
+  - exfiltration_over_c2_channel
+  - valid_accounts
+  - local_accounts
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Raas
+  date: '2025-02-05'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-raas/
+  image: images/writeups/dockerlabs-writeup-raas.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - smb
+  - tcp
+  - misconfigurations
+  - reverse_engineering
+  - cryptography
+  - sudo_abuse
+  - data_leaks
+  - capabilities
+  - information_gathering
+  - misconfiguration_exploitation
+  - data_leak_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Privilege Escalation
+- title: Lfi.elf
+  date: '2025-02-01'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-lfi.elf/
+  image: images/writeups/dockerlabs-writeup-lfi-elf.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - fuzzing_web
+  - lfi
+  - rce
+  - interactive_tty
+  - data_leaks
+  - suid
+  - information_gathering
+  - web_analysis
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Flow
+  date: '2025-02-01'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-flow/
+  image: images/writeups/dockerlabs-writeup-flow.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - ssh
+  - http
+  - data_leaks
+  - password_attacks
+  - os_command_injection
+  - reverse_engineering
+  - buffer_overflow
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Path Traversal
+  date: '2025-01-28'
+  description: La vulnerabilidad Path Traversal permite a un atacante manipular las rutas de acceso a los archivos en un servidor, lo que le da la capacidad de leer archivos arbitrarios almacenados en el sistema, fuera de los directorios previstos por la aplicación. En algunos casos, si la aplicación no valida correctamente las rutas, el atacante podría incluso escribir en archivos del servidor. Esto podría permitirle modificar datos sensibles, alterar el comportamiento de la aplicación o, en escenarios más graves, obtener acceso total al servidor y comprometer la seguridad del sistema.
+  url: https://maxibarcia.github.io/posts/ps-writeup-pathtraversal/
+  image: images/writeups/ps-writeup-pathtraversal.jpg
+  image_alt: ''
+  categories:
+  - Port_Swigger
+  tags:
+  - port_swigger
+  - path_traversal
+  - lfi
+  filters:
+  - Web
+- title: Cinehack
+  date: '2025-01-28'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-cinehack/
+  image: images/writeups/dockerlabs-writeup-cinehack.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - tcp
+  - http
+  - fuzzing_web
+  - password_attacks
+  - rfi
+  - interactive_tty
+  - sudo_abuse
+  - cron_abuse
+  - information_gathering
+  - web_analysis
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Verdejo
+  date: '2025-01-24'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-verdejo/
+  image: images/writeups/dockerlabs-writeup-verdejo.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - ssti
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - foothold
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Psycho
+  date: '2025-01-24'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-psycho/
+  image: images/writeups/dockerlabs-writeup-psycho.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - fuzzing_web
+  - lfi
+  - suid
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - lateral_movement
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Darkweb
+  date: '2025-01-24'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-darkweb/
+  image: images/writeups/dockerlabs-writeup-darkweb.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - smb
+  - ftp
+  - misconfigurations
+  - data_leaks
+  - password_attacks
+  - onion
+  - tor
+  - sudo_abuse
+  - information_gathering
+  - misconfiguration_exploitation
+  - data_leak_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: EscapeTwo
+  date: '2025-01-23'
+  description: EscapeTwo es una máquina Windows de dificultad fácil diseñada en torno a un escenario de compromiso total del dominio, donde se proporcionan credenciales de un usuario con pocos privilegios. Se aprovechan estas credenciales para acceder a un recurso compartido que contiene un documento de Excel corrupto. Modificando su estructura de bytes, se logran extraer credenciales. Estas se utilizan en un ataque de password spraying en el dominio, revelando credenciales válidas de un usuario con acceso a MSSQL, lo que permite obtener acceso inicial. La enumeración del sistema revela nuevas credenciales de SQL, que también se prueban mediante spraying para obtener acceso mediante WinRM. Un análisis posterior del dominio muestra que el usuario tiene permisos WriteOwner sobre una cuenta que gestiona ADCS. Esto permite enumerar Active Directory Certificate Services, revelando una mala configuración. La explotación de esta configuración incorrecta permite recuperar el hash de la cuenta Administrator,
+    lo que lleva finalmente al compromiso completo del dominio.
+  url: https://maxibarcia.github.io/posts/htb-writeup-escapetwo/
+  image: images/writeups/htb-writeup-escapetwo.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - windows
+  - hack_the_box
+  - tcp
+  - dns
+  - smb
+  - kerberos
+  - ldap
+  - mssql
+  - winrm
+  - active_directory
+  - data_leaks
+  - misconfigurations
+  - shadow_credentials_attack
+  - tgt
+  - pass_the_hash
+  - mssql_command_execution
+  - hash_dumping
+  - adcs_abuse
+  - unpac_the_hash
+  - information_gathering
+  - misconfiguration_exploitation
+  - data_leak_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+  - Privilege Escalation
+- title: Vacaciones
+  date: '2025-01-04'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-vacaciones/
+  image: images/writeups/dockerlabs-writeup-vacaciones.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - data_leaks
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Obsession
+  date: '2025-01-04'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-obsession/
+  image: images/writeups/dockerlabs-writeup-obsession.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ftp
+  - ssh
+  - http
+  - tcp
+  - fuzzing_web
+  - data_leaks
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - vulnerability_exploitation
+  - misconfiguration_exploitation
+  - web_analysis
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: BorazuwarahCTF
+  date: '2025-01-04'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-borazuwarahctf/
+  image: images/writeups/dockerlabs-writeup-borazuwarahctf.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - steganography
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Trust
+  date: '2025-01-03'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-trust/
+  image: images/writeups/dockerlabs-writeup-trust.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - fuzzing_web
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Stellarjwt
+  date: '2025-01-03'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-stellarjwt/
+  image: images/writeups/dockerlabs-writeup-stellarjwt.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - fuzzing_web
+  - data_leaks
+  - password_attacks
+  - sudo_abuse
+  - web_analysis
+  - data_leak_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Report
+  date: '2025-01-03'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-report/
+  image: images/writeups/dockerlabs-writeup-report.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - fuzzing_web
+  - rfi
+  - interactive_tty
+  - git
+  - data_leaks
+  - information_gathering
+  - web_analysis
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: HedgeHog
+  date: '2025-01-03'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-hedgehog/
+  image: images/writeups/dockerlabs-writeup-hedgehog.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - password_attacks
+  - sudo_abuse
+  - http
+  - ssh
+  - tcp
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: FirstHacking
+  date: '2025-01-03'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-firsthacking/
+  image: images/writeups/dockerlabs-writeup-firsthacking.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ftp
+  - tcp
+  - cve
+  - information_gathering
+  - cve_exploitation
+  - backdoor
+  filters:
+  - DockerLabs
+  - Linux
+  - CVE
+- title: Mirame
+  date: '2024-12-31'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-mirame/
+  image: images/writeups/dockerlabs-writeup-mirame.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - ssh
+  - http
+  - tcp
+  - sqli_blind
+  - steganography
+  - suid
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: UnderPass
+  date: '2024-12-23'
+  description: Underpass es una máquina Linux de dificultad fácil que comienza con una página predeterminada de Apache Ubuntu. Esto lleva al atacante a enumerar los puertos UDP de la máquina en busca de vectores de ataque alternativos. Se puede enumerar SNMP y descubrir que Daloradius está ejecutándose en la máquina remota, y el panel de administración es accesible usando credenciales por defecto. Dentro del panel, se encuentra almacenado el hash de la contraseña del usuario svcMosh, el cual puede ser crackeado. Luego, el atacante puede iniciar sesión en la máquina remota mediante SSH con las credenciales obtenidas. El usuario svcMosh está configurado para ejecutar mosdh-server como root, lo que permite al atacante conectarse desde su máquina local e interactuar con la máquina remota como usuario root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-underpass/
+  image: images/writeups/htb-writeup-underpass.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - udp
+  - ssh
+  - http
+  - snmp
+  - misconfigurations
+  - data_leaks
+  - password_attacks
+  - sudo_abuse
+  - information_gathering
+  - misconfiguration_exploitation
+  - data_leak_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Privilege Escalation
+- title: MonitorsThree
+  date: '2024-12-20'
+  description: MonitorsThree es una máquina Linux de dificultad media que cuenta con un sitio web para una empresa que ofrece soluciones de redes. El sitio web tiene una página de "olvide contraseña" vulnerable a la inyección SQL, que se aprovecha para obtener acceso a las credenciales. Una enumeración más detallada del sitio web revela un subdominio que presenta una instancia de Cacti a la que se puede acceder con las credenciales obtenidas de la inyección SQL. La instancia de Cacti es vulnerable a CVE-2024-25641, que se aprovecha para afianzarse en el sistema. Una enumeración más detallada del sistema revela las credenciales utilizadas para acceder a la base de datos, donde se encuentran los hashes y se descifran para obtener la contraseña del usuario. Esto luego se utiliza para obtener acceso a las claves privadas SSH, lo que lleva al acceso SSH al sistema. La enumeración de los puertos abiertos en el sistema revela una instancia de Duplicati vulnerable, que se aprovecha para obtener
+    un shell como root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-monitorsthree/
+  image: images/writeups/htb-writeup-monitorsthree.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - ssh
+  - http
+  - tcp
+  - fuzzing_web
+  - sqli_blind
+  - password_attacks
+  - cve
+  - rce
+  - interactive_tty
+  - data_leaks
+  - port_forwarding
+  - cron_abuse
+  - devtools
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: MyBB
+  date: '2024-12-14'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-mybb/
+  image: images/writeups/dockerlabs-writeup-mybb.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - fuzzing_web
+  - os_command_injection
+  - misconfigurations
+  - data_leaks
+  - password_attacks
+  - interactive_tty
+  - sudo_abuse
+  - cve
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - cve_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Instant
+  date: '2024-12-14'
+  description: Instant es una máquina de dificultad media que incluye ingeniería inversa de una aplicación móvil, explotación de endpoints de API y descifrado de hashes y archivos cifrados. Los jugadores analizarán un APK para extraer información confidencial y un token de autorización codificado. Posteriormente, explotarán un endpoint de API vulnerable a la lectura arbitraria de archivos. Finalmente, comprometerán completamente el sistema descifrando y analizando los datos de sesión cifrados de Solar-PuTTY.
+  url: https://maxibarcia.github.io/posts/htb-writeup-instant/
+  image: images/writeups/htb-writeup-instant.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - ssh
+  - http
+  - tcp
+  - apk
+  - api
+  - data_leaks
+  - lfi
+  - password_attacks
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: BreakMySSH
+  date: '2024-12-13'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-breakmyssh/
+  image: images/writeups/dockerlabs-writeup-breakmyssh.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - password_attacks
+  - cve
+  - ssh
+  - tcp
+  - information_gathering
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Privilege Escalation
+  - CVE
+- title: LinkVortex
+  date: '2024-12-11'
+  description: LinkVortex es una máquina Linux de dificultad fácil, con varias formas de aprovechar los archivos de enlace simbólicos. El punto de apoyo inicial implica descubrir un directorio GIT expuesto que se puede dumpear para recuperar las credenciales. Estas credenciales permiten el acceso al sistema de gestión de contenido Ghost vulnerable a CVE-2023-40028. Esta vulnerabilidad permite a los usuarios autenticados cargar enlaces simbólicos, habilitando el archivo arbitrario leído dentro del contenedor Ghost. Las credenciales expuestas en el archivo de configuración de Ghost se pueden aprovechar para obtener un shell como usuario en el sistema de host. Finalmente, el usuario puede ejecutar un script con permisos de sudo, vulnerable a un ataque Time Of Check To Time Of Use (TOC/TOU). Esto presenta la oportunidad de aumentar los privilegios creando enlaces a archivos confidenciales en el sistema y, en última instancia, obteniendo acceso a root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-linkvortex/
+  image: images/writeups/htb-writeup-linkvortex.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - http
+  - fuzzing_web
+  - git
+  - data_leaks
+  - cve
+  - arbitrary_file_read
+  - sudo_abuse
+  - symlink_abuse
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: AguaDeMayo
+  date: '2024-12-01'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-aguademayo/
+  image: images/writeups/dockerlabs-writeup-aguademayo.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - fuzzing_web
+  - data_leaks
+  - sudo_abuse
+  - suid
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Injection
+  date: '2024-11-29'
+  description: DockerLabs es una plataforma gratuita diseñada para practicar hacking ético al alcance de todo el mundo utilizando Docker. DockerLabs ofrece un entorno seguro y accesible para desplegar laboratorios vulnerables de la forma más eficiente y sencilla posible.
+  url: https://maxibarcia.github.io/posts/dockerlabs-writeup-injection/
+  image: images/writeups/dockerlabs-writeup-injection.jpg
+  image_alt: ''
+  categories:
+  - Docker_Labs
+  tags:
+  - linux
+  - dockerlabs
+  - sqli
+  - suid
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - DockerLabs
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Chemistry
+  date: '2024-11-04'
+  description: Chemistry es una máquina Linux de dificultad fácil que presenta una vulnerabilidad de Ejecución Remota de Código (RCE) en la biblioteca de Python pymatgen (CVE-2024-23346), al subir un archivo CIF malicioso al sitio web alojado en el analizador CIF del objetivo. Tras descubrir y descifrar los hashes, nos autenticamos en el objetivo mediante SSH como usuario rosa. Para la escalada de privilegios, explotamos una vulnerabilidad de Path Traversal que provoca una Lectura Arbitraria de Archivos en una biblioteca de Python llamada AioHTTP (CVE-2024-23334), donde utiliza en la aplicación web que se ejecuta internamente para leer la flag de root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-chemistry/
+  image: images/writeups/htb-writeup-chemistry.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - tcp
+  - ssh
+  - upnp
+  - rce
+  - password_attacks
+  - port_forwarding
+  - fuzzing_web
+  - lfi
+  - information_gathering
+  - web_analysis
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Blurry
+  date: '2024-10-17'
+  description: Blurry es una máquina Linux de dificultad media, presenta vectores relacionados con DevOps que rodean el aprendizaje automático. El foothold se compone de una serie de CVEs recientemente revelados sobre ClearML suite. El servicio proporciona una plataforma web, un servidor de archivos y una API; todos ellos contienen vulnerabilidades que pueden encadenarse para la ejecución remota de código. Luego de obtener una shell en el objetivo, se descubre un programa que se puede ejecutar como sudo. El programa carga modelos arbitrarios de PyTorch para evaluarlos en un conjunto de datos protegido. Si bien se sabe que dichos modelos son susceptibles a una deserialización insegura, se utiliza fickling para escanear el conjunto de datos en busca de archivos pickle inseguros, antes de cargar el modelo. Se puede inyectar código malicioso en un modelo mediante runpy para eludir las comprobaciones de fickling.
+  url: https://maxibarcia.github.io/posts/htb-writeup-blurry/
+  image: images/writeups/htb-writeup-blurry.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - rce
+  - cve
+  - sudo_abuse
+  - ssh
+  - http
+  - insecure_deserialization
+  - tcp
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: SQL Injection
+  date: '2024-10-16'
+  description: La inyección SQL (SQLi) es una vulnerabilidad de seguridad web que permite a un atacante interferir con las consultas que una aplicación realiza a su base de datos. Esto puede permitir que un atacante vea datos a los que normalmente no podría acceder.
+  url: https://maxibarcia.github.io/posts/ps-writeup-sqli/
+  image: images/writeups/ps-writeup-sqli.jpg
+  image_alt: ''
+  categories:
+  - Port_Swigger
+  tags:
+  - port_swigger
+  - sqli
+  - sqli_blind
+  filters:
+  - Web
+- title: Cicada
+  date: '2024-10-06'
+  description: Cicada es una máquina Windows de nivel fácil que se centra en la enumeración y explotación de Active Directory para principiantes. En esta máquina, los jugadores enumerarán el dominio, identificarán usuarios, navegarán por recursos compartidos, descubrirán contraseñas en texto plano almacenadas en archivos, ejecutarán un password spray y usarán SeBackupPrivilege para lograr un compromiso total del sistema.
+  url: https://maxibarcia.github.io/posts/htb-writeup-cicada/
+  image: images/writeups/htb-writeup-cicada.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - windows
+  - hack_the_box
+  - tcp
+  - dns
+  - rpc
+  - smb
+  - sid_enum
+  - kerberos
+  - ldap
+  - winrm
+  - active_directory
+  - password_spraying
+  - sebackupprivilege_abuse
+  - pass_the_hash
+  - hash_dumping
+  - reg_abuse
+  - information_gathering
+  - active_directory_enumeration
+  - active_directory_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Windows
+  - Active Directory
+  - Privilege Escalation
+- title: Sightless
+  date: '2024-09-17'
+  description: Sightless es una máquina Linux de dificultad fácil que presenta un sitio web para una empresa que ofrece varios servicios. La enumeración del sitio web revela una instancia de SQLPad vulnerable a template injection CVE-2022-0944, que se aprovecha para afianzarse dentro de un contenedor Docker. Una enumeración adicional revela el archivo /etc/shadow con un hash, que se descifra para revelar la contraseña, lo que otorga acceso SSH al host. La enumeración posterior a la explotación revela una instancia de Froxlor vulnerable a Blind XSS CVE-2024-34070. Esto se aprovecha para obtener acceso al servicio FTP, que contiene una base de datos KeePass. El acceso a la base de datos revela las claves SSH raíz, lo que lleva a un shell privilegiado en el host.
+  url: https://maxibarcia.github.io/posts/htb-writeup-sightless/
+  image: images/writeups/htb-writeup-sightless.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - ftp
+  - ssh
+  - http
+  - tcp
+  - devtools
+  - chromium
+  - ssti
+  - cve
+  - rce
+  - os_command_injection
+  - password_attacks
+  - port_forwarding
+  - information_gathering
+  - web_analysis
+  - foothold
+  - escaping_docker
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Sea
+  date: '2024-08-19'
+  description: Sea es una máquina Linux de nivel de dificultad fácil que presenta en WonderCMS una vulnerabilidad de cross-site scripting (XSS) que se puede utilizar para cargar un módulo malicioso, lo que permite el acceso al sistema. La escalada de privilegios consiste en extraer y descifrar una contraseña del archivo de base de datos de WonderCMS, para luego explotar una inyección de comandos en un software de monitoreo de sistema personalizado, lo que nos da acceso a root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-sea/
+  image: images/writeups/htb-writeup-sea.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - fuzzing_web
+  - xss
+  - cve
+  - port_forwarding
+  - os_command_injection
+  - password_attacks
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Bft
+  date: '2024-08-06'
+  description: En este Sherlock, se familiarizará con la investigación forense de MFT (tabla maestra de archivos). Se le presentarán herramientas y metodologías conocidas para analizar artefactos de MFT a fin de identificar actividades maliciosas. Durante nuestro análisis, utilizará la herramienta MFTECmd para analizar el archivo MFT proporcionado, TimeLine Explorer para abrir y analizar los resultados del MFT analizado y un editor hexadecimal para recuperar el contenido de los archivos del MFT.
+  url: https://maxibarcia.github.io/posts/htb-writeup-bft/
+  image: images/writeups/htb-writeup-bft.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Sherlocks
+  tags:
+  - hack_the_box
+  - dfir
+  filters:
+  - HTB
+  - SOC
+- title: Unit42
+  date: '2024-08-03'
+  description: En este Sherlock, te familiarizarás con los registros de Sysmon y varios EventIDs útiles para identificar y analizar actividades maliciosas en un sistema Windows. Unit42 de Palo Alto realizó recientemente una investigación sobre una campaña de UltraVNC, en la que los atacantes utilizaron una versión con backdoor de UltraVNC para mantener el acceso a los sistemas. Este laboratorio está inspirado en esa campaña y guía a los participantes a través de la etapa de acceso inicial de la campaña.
+  url: https://maxibarcia.github.io/posts/htb-writeup-unit42/
+  image: images/writeups/htb-writeup-unit42.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Sherlocks
+  tags:
+  - hack_the_box
+  - dfir
+  filters:
+  - HTB
+  - SOC
+- title: Cap
+  date: '2024-08-03'
+  description: Cap es una máquina Linux de dificultad fácil que ejecuta un servidor HTTP encargado de funciones administrativas, como capturas de red. Un control inadecuado provoca una Referencia Directa de Objetos Insegura (IDOR), permitiendo el acceso a la captura de otro usuario. La captura contiene credenciales en texto plano que pueden usarse para obtener acceso inicial. Luego, se utiliza una capability de Linux para escalar los privilegios a root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-cap/
+  image: images/writeups/htb-writeup-cap.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - ftp
+  - ssh
+  - http
+  - data_leaks
+  - idor
+  - capabilities
+  - tcp
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Campfire-2
+  date: '2024-08-03'
+  description: La red de Forela está bajo constante ataque. El sistema de seguridad emitió una alerta sobre una antigua cuenta de administrador que solicita un ticket de KDC en un controlador de dominio. El inventario muestra que esta cuenta de usuario no se utiliza en este momento, por lo que se le solicita que la revise. Esto puede ser un ataque AsREPRoast, ya que cualquiera puede solicitar el ticket de cualquier usuario que tenga la autenticación previa deshabilitada.
+  url: https://maxibarcia.github.io/posts/htb-writeup-campfire-2/
+  image: images/writeups/htb-writeup-campfire-2.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Sherlocks
+  tags:
+  - hack_the_box
+  - dfir
+  filters:
+  - HTB
+  - SOC
+- title: Noxious
+  date: '2024-08-02'
+  description: El IDS, nos alertó sobre un posible dispositivo no autorizado en la red interna de Active Directory. El sistema de detección de intrusiones también indicó señales de tráfico LLMNR, lo cual es inusual. Se sospecha que se produjo un ataque de envenenamiento de LLMNR. El tráfico LLMNR se dirigió hacia Forela-WKstn002, que tiene la dirección IP 172.17.79.136. Se le proporciona a usted, nuestro experto en análisis forense de redes, una captura de paquetes limitada del tiempo circundante. Dado que esto ocurrió en la VLAN de Active Directory, se sugiere que realicemos una búsqueda de amenazas de red teniendo en cuenta el vector de ataque de Active Directory, centrándonos específicamente en el envenenamiento de LLMNR.
+  url: https://maxibarcia.github.io/posts/htb-writeup-noxious/
+  image: images/writeups/htb-writeup-noxious.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Sherlocks
+  tags:
+  - hack_the_box
+  - soc
+  filters:
+  - HTB
+  - SOC
+- title: GreenHorn
+  date: '2024-07-28'
+  description: GreenHorn es una máquina de dificultad fácil que aprovecha un exploit en Pluck para lograr la ejecución remota de código y luego demuestra los peligros de las credenciales pixeladas. La máquina también demuestra que debemos tener cuidado al compartir configuraciones de código abierto para asegurarnos de no revelar archivos que contengan contraseñas u otra información que deba mantenerse confidencial.
+  url: https://maxibarcia.github.io/posts/htb-writeup-greenhorn/
+  image: images/writeups/htb-writeup-greenhorn.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - fuzzing_web
+  - data_leaks
+  - password_attacks
+  - rfi
+  - cve
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: TwoMillion
+  date: '2024-07-18'
+  description: TwoMillion es una máquina Linux de dificultad Fácil, lanzada para celebrar que HackTheBox alcanzó los 2 millones de usuarios. La máquina utiliza una versión antigua de la plataforma de HackTheBox que incluye un antiguo código de invitación obsoleto. Al hackear el código de invitación, se puede crear una cuenta en la plataforma. Esta cuenta permite explorar varios endpoints de la API, uno de los cuales puede usarse para elevar los privilegios del usuario a Administrador. Con acceso administrativo, el usuario puede hacer una inyección de comandos en el endpoint de generación de VPN para obtener un shell del sistema. Se encuentra un archivo .env con credenciales de la base de datos, y debido a la reutilización de contraseñas, los atacantes pueden iniciar sesión como usuario admin en la máquina. Además, el kernel del sistema está desactualizado, y se puede usar CVE-2023-0386 para obtener un shell con privilegios de root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-twomillion/
+  image: images/writeups/htb-writeup-twomillion.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - fuzzing_web
+  - ssh
+  - http
+  - tcp
+  - os_command_injection
+  - api
+  - misconfigurations
+  - suid
+  - capabilities
+  - cve
+  - devtools
+  - information_gathering
+  - web_analysis
+  - misconfiguration_exploitation
+  - foothold
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Lame
+  date: '2024-07-17'
+  description: Lame es una máquina Linux que solo necesita un exploit para obtener acceso root. Fue la primera máquina publicada en Hack The Box y, antes de ser retirada, solía ser la primera máquina que los nuevos usuarios enfrentaban.
+  url: https://maxibarcia.github.io/posts/htb-writeup-lame/
+  image: images/writeups/htb-writeup-lame.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - os_command_injection
+  - metasploit
+  - ftp
+  - ssh
+  - smb
+  - tcp
+  - os_command_injection
+  - rce
+  - information_gathering
+  - foothold
+  filters:
+  - HTB
+  - Linux
+  - Web
+- title: PermX
+  date: '2024-07-16'
+  description: PermX es una máquina Linux de dificultad fácil que presenta un sistema de gestión de aprendizaje vulnerable a cargas de archivos sin restricciones. Esta vulnerabilidad se aprovecha para obtener acceso inicial en la máquina. La enumeración revela credenciales que permiten acceder mediante SSH. Luego, se explota una configuración incorrecta de sudo para obtener una root shell.
+  url: https://maxibarcia.github.io/posts/htb-writeup-permx/
+  image: images/writeups/htb-writeup-permx.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - fuzzing_web
+  - cve
+  - rfi
+  - rce
+  - xss
+  - data_leaks
+  - misconfigurations
+  - sudo_abuse
+  - http
+  - ssh
+  - tcp
+  - symlink_abuse
+  - php
+  - interactive_tty
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Campfire-1
+  date: '2024-07-08'
+  description: Alonzo detectó archivos extraños en su computadora e informó al equipo SOC recién formado. Al evaluar la situación, se cree que puede haberse producido un ataque de Kerberosting en la red. Es su trabajo confirmar los hallazgos mediante el análisis de la evidencia proporcionada. Se le proporcionan registros de seguridad del controlador de dominio, registros operativos de PowerShell de la estación de trabajo afectada y archivos de precarga de la estación de trabajo afectada.
+  url: https://maxibarcia.github.io/posts/htb-writeup-campfire-1/
+  image: images/writeups/htb-writeup-campfire-1.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Sherlocks
+  tags:
+  - hack_the_box
+  - dfir
+  filters:
+  - HTB
+  - SOC
+- title: Brutus
+  date: '2024-07-03'
+  description: En este Sherlock, te familiarizarás con los registros auth.log y wtmp de Unix. Exploraremos un escenario en el que un servidor Confluence fue atacado por fuerza bruta a través de su servicio SSH. Después de obtener acceso al servidor, el atacante realizó actividades adicionales, que podemos rastrear usando auth.log. Aunque auth.log se usa principalmente para el análisis por fuerza bruta, profundizaremos en todo el potencial de este artefacto en nuestra investigación, incluidos aspectos de escalada de privilegios, persistencia e incluso cierta visibilidad en la ejecución de comandos.
+  url: https://maxibarcia.github.io/posts/htb-writeup-brutus/
+  image: images/writeups/htb-writeup-brutus.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Sherlocks
+  tags:
+  - hack_the_box
+  - dfir
+  filters:
+  - HTB
+  - SOC
+- title: Racecar
+  date: '2024-07-02'
+  description: Did you know that racecar spelled backwards is racecar? Well, now that you know everything about racing, win this race and get the flag!
+  url: https://maxibarcia.github.io/posts/htb-writeup-racecar/
+  image: images/writeups/htb-writeup-racecar.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Challenges
+  tags:
+  - hack_the_box
+  - pwd
+  - format_string_attack
+  filters:
+  - HTB
+- title: JsCalc
+  date: '2024-06-30'
+  description: In the mysterious depths of the digital sea, a specialized JavaScript calculator has been crafted by tech-savvy squids. With multiple arms and complex problem-solving skills, these cephalopod engineers use it for everything from inkjet trajectory calculations to deep-sea math. Attempt to outsmart it at your own risk!
+  url: https://maxibarcia.github.io/posts/htb-writeup-jscalc/
+  image: images/writeups/htb-writeup-jscalc.jpg
+  image_alt: ''
+  categories:
+  - Challenges
+  tags:
+  - hack_the_box
+  - rce
+  - web_analysis
+  - vulnerability_exploitation
+  filters:
+  - HTB
+  - Web
+- title: Editorial
+  date: '2024-06-28'
+  description: Editorial es una máquina Linux de dificultad fácil que presenta una aplicación web de publicación vulnerable a Server-Side Request Forgery (SSRF). Esta vulnerabilidad se aprovecha para obtener acceso a una API interna en ejecución, lo que a su vez permite obtener credenciales que conducen al acceso SSH a la máquina. Una mayor enumeración del sistema revela un repositorio Git, que se utiliza para encontrar credenciales de un nuevo usuario. El usuario root se puede obtener explotando la vulnerabilidad CVE-2022-24439 y la configuración de sudo.
+  url: https://maxibarcia.github.io/posts/htb-writeup-editorial/
+  image: images/writeups/htb-writeup-editorial.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - api
+  - data_leaks
+  - ssrf
+  - cve
+  - rce
+  - git
+  - sudo_abuse
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Mailing
+  date: '2024-06-27'
+  description: Mailing es una máquina Windows que ejecuta hMailServer y alberga un sitio web vulnerable a Path Traversal. Esta vulnerabilidad se puede explotar para acceder al archivo de configuración de hMailServer, revelando el hash de la contraseña del Administrador. Descifrar este hash proporciona la contraseña del Administrador para la cuenta de correo electrónico. Aprovechamos CVE-2024-21413 en la aplicación de correo de Windows en el host remoto para capturar el hash NTLM del usuario maya. Luego podemos descifrar este hash para obtener la contraseña y acceder como usuario maya a través de WinRM. Para la escalada de privilegios, explotamos CVE-2023-2255 en LibreOffice
+  url: https://maxibarcia.github.io/posts/htb-writeup-mailing/
+  image: images/writeups/htb-writeup-mailing.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - windows
+  - hack_the_box
+  - fuzzing_web
+  - lfi
+  - path_traversal
+  - rce
+  - cve
+  - smtp
+  - http
+  - winrm
+  - tcp
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Windows
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Photon Lockdown
+  date: '2024-06-08'
+  description: We've located the adversary's location and must now secure access to their Optical Network Terminal to disable their internet connection. Fortunately, we've obtained a copy of the device's firmware, which is suspected to contain hardcoded credentials. Can you extract the password from it?
+  url: https://maxibarcia.github.io/posts/htb-writeup-photonlockdown/
+  image: images/writeups/htb-writeup-photonlockdown.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Challenges
+  tags:
+  - hack_the_box
+  - hardware
+  - data_leaks
+  - data_leak_exploitation
+  filters:
+  - HTB
+- title: Usage
+  date: '2024-06-07'
+  description: Usage es una máquina Linux fácil de manejar que presenta un sitio de blog vulnerable a inyecciones SQL, lo que permite extraer y descifrar la contraseña cifrada del administrador. Esto lleva al acceso al panel de administración, donde se explota un módulo desactualizado de Laravel para subir un web shell PHP y obtener ejecución remota de código. En la máquina, las credenciales en texto plano almacenadas en un archivo permiten el acceso SSH como otro usuario, quien puede ejecutar un binario personalizado como root. La herramienta realiza una llamada insegura a 7zip, lo que se aprovecha para leer la clave SSH privada del usuario root y comprometer completamente el sistema.
+  url: https://maxibarcia.github.io/posts/htb-writeup-usage/
+  image: images/writeups/htb-writeup-usage.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - fuzzing_web
+  - sqli
+  - sqli_blind
+  - cve
+  - data_leaks
+  - password_attacks
+  - ssh
+  - http
+  - tcp
+  - symlink_abuse
+  - sudo_abuse
+  - php
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: BoardLight
+  date: '2024-06-03'
+  description: Boardlight es una máquina de dificultad fácil que cuenta con una instancia de dolibarr vulnerable a CVE-2023-30253. Esta vulnerabilidad se aprovecha para obtener acceso como www-data. Después de enumerar y volcar el contenido del archivo de configuración web, se encuentran las credenciales en texto plano que conducen al acceso ssh de la máquina. Al enumerar el sistema, se identifica un binario SUID relacionado con enlightenment que es vulnerable a una escalada de privilegios a través de CVE-2022-37706 y puede ser explotado para obtener un shell con privilegios de root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-boardlight/
+  image: images/writeups/htb-writeup-boardlight.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - fuzzing_web
+  - rce
+  - cve
+  - data_leaks
+  - misconfigurations
+  - suid
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - cve_exploitation
+  - lateral_movement
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE
+- title: Symfonos6v2 - (VulnHub) - Medium/Hard
+  date: '2024-05-23'
+  description: '"A detailed report documenting the reconnaissance, exploitation, and privilege escalation on the Symfonos6v2 vulnerable machine."'
+  url: https://maxibarcia.github.io/posts/Symfonos6v2-Medium.md/
+  image: ''
+  image_alt: ''
+  categories:
+  - Report
+  - Ethical-Hacking
+  - Write-up
+  - VulnHub
+  - medium
+  tags:
+  - pentesting
+  - cybersecurity
+  - web-hacking
+  - RCE
+  - XSS
+  - csrf
+  filters:
+  - Web
+- title: Headless
+  date: '2024-05-23'
+  description: Headless es una máquina Linux de dificultad fácil que cuenta con un servidor Python Werkzeug que aloja un sitio web. El sitio web tiene un formulario de soporte al cliente, el cual resulta ser vulnerable a blind Cross-Site Scripting (XSS) a través del encabezado User-Agent. Esta vulnerabilidad se utiliza para robar una cookie de administrador, que luego se usa para acceder al panel de administración. La página es vulnerable a inyecciones de comandos, lo que permite obtener un shell inverso en la máquina. Al enumerar el correo del usuario, se descubre un script que no utiliza rutas absolutas, lo cual se aprovecha para obtener un shell con privilegios de root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-headless/
+  image: images/writeups/htb-writeup-headless.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - xss
+  - os_command_injection
+  - sudo_abuse
+  - ssh
+  - upnp
+  - tcp
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Perfection
+  date: '2024-05-22'
+  description: Perfection es una máquina Linux de dificultad fácil que cuenta con una aplicación web con la funcionalidad de calcular las puntuaciones de los estudiantes. Esta aplicación es vulnerable a la Server-Side Template Injection (SSTI) a través de un bypass de filtro regex. Se puede obtener un acceso inicial explotando la vulnerabilidad SSTI. Al enumerar los usuarios se revela que son parte del grupo sudo. Una mayor enumeración descubre una base de datos con hashes de contraseñas, y el correo del usuario revela un posible formato de contraseña. Usando un ataque de máscara en el hash, se obtiene la contraseña del usuario, la cual se utiliza para obtener acceso root.
+  url: https://maxibarcia.github.io/posts/htb-writeup-perfection/
+  image: images/writeups/htb-writeup-perfection.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - ssti
+  - data_leaks
+  - password_attacks
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - vulnerability_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+- title: Keeper
+  date: '2023-11-06'
+  description: Keeper es una máquina Linux de dificultad fácil que presenta un sistema de gestión de tickets de soporte con credenciales por defecto. Al enumerar el servicio, se pueden encontrar credenciales en texto claro que permiten el acceso a SSH. Con acceso a SSH, se puede obtener un volcado de la base de datos de KeePass, lo cual permite recuperar la contraseña maestra. Una vez con acceso a la base de datos de KeePass, se obtienen las claves SSH de root, que permiten obtener una shell con privilegios en el host.
+  url: https://maxibarcia.github.io/posts/htb-writeup-keeper/
+  image: images/writeups/htb-writeup-keeper.jpg
+  image_alt: ''
+  categories:
+  - Hack_The_Box
+  - Machines
+  tags:
+  - linux
+  - hack_the_box
+  - cve
+  - data_leaks
+  - misconfigurations
+  - ssh
+  - http
+  - tcp
+  - information_gathering
+  - web_analysis
+  - data_leak_exploitation
+  - cve_exploitation
+  - privilege_escalation
+  filters:
+  - HTB
+  - Linux
+  - Web
+  - Privilege Escalation
+  - CVE

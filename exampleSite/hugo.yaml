@@ -1,0 +1,66 @@
+baseURL: "https://maxibarcia.github.io/"
+locale: en-us
+title: "Maxi Barcia"
+params:
+  handle: "kaD"
+menus:
+  main:
+    - name: Home
+      url: /
+      weight: 10
+    - name: Projects
+      url: /#featured-projects
+      weight: 20
+    - name: Writeups
+      url: /writeups/
+      weight: 25
+    - name: Contact
+      url: https://maxibarcia.com/#contact
+      weight: 30
+disableKinds:
+  - taxonomy
+  - term
+security:
+  exec:
+    allow:
+      - '^(dart-)?sass(-embedded)?$'
+      - '^node$'
+      - '^postcss$'
+      - '^tailwindcss$'
+  node:
+    permissions:
+      allowRead:
+        - '.'
+        - '../node_modules'
+markup:
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+  goldmark:
+    renderer:
+      # Los 120 writeups migrados desde Chirpy traen HTML crudo en el cuerpo
+      # (anclas CWE, <br>, algun <img>): sin unsafe Goldmark lo omite.
+      unsafe: true
+build:
+  buildStats:
+    enable: true
+  cachebusters:
+    - source: 'assets/notwatching/hugo_stats\.json'
+      target: css
+    - source: '(postcss|tailwind)\.config\.(js|mjs|ts)'
+      target: css
+module:
+  # Resolve the theme import to this repository's parent theme checkout.
+  replacements: github.com/hugo-themes/nerdy -> ../..
+  imports:
+    - path: github.com/hugo-themes/nerdy
+  mounts:
+    - source: assets
+      target: assets
+    - source: content
+      target: content
+    - source: data
+      target: data
+    - disableWatch: true
+      source: hugo_stats.json
+      target: assets/notwatching/hugo_stats.json

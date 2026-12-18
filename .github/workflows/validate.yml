@@ -24,14 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           fetch-depth: 0
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
 
       - name: Guard completo (con baseline del histórico)
         run: python3 tools/check-posts.py
@@ -41,7 +37,13 @@ jobs:
         run: |
           base="origin/${{ github.base_ref }}"
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}" || true
-          mapfile -t archivos < <(git diff --name-only --diff-filter=AM "$base"...HEAD -- '_posts/*.md')
+          # La migración Jekyll -> Hugo (PR que borra _posts/ y crea exampleSite/content/posts/)
+          # mueve los 120 posts históricos: aplica el guard normal con baseline, no strict.
+          if git cat-file -e "$base:_posts" 2>/dev/null; then
+            echo "PR de migración Jekyll -> Hugo: el guard estricto no aplica al contenido histórico"
+            exit 0
+          fi
+          mapfile -t archivos < <(git diff --name-only --diff-filter=AM "$base"...HEAD -- 'exampleSite/content/posts/*.md')
           if [ ${#archivos[@]} -eq 0 ]; then
             echo "sin posts modificados en este PR"
             exit 0
@@ -55,26 +57,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 3.3
-          bundler-cache: true
-
-      - name: Build
-        run: bundle exec jekyll b -d "_site"
-        env:
-          JEKYLL_ENV: "production"
-
-      - name: htmlproofer (enlaces internos e imágenes)
+      - name: Instalar Hugo Extended 0.172.3
         run: |
-          bundle exec htmlproofer _site \
-            --disable-external \
-            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+          curl -fsSL -o /tmp/hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.172.3/hugo_extended_0.172.3_linux-amd64.deb
+          echo "e11b3a4433f2812d7fbdb6f7ea87ab2cec47f76a06493b480a32f7201775c131  /tmp/hugo.deb" | sha256sum -c -
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
+
+      - name: Configurar Node 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Dependencias (Tailwind)
+        run: npm ci
+
+      - name: Build del sitio
+        run: npm run build
+
+      - name: Verificar enlaces, imágenes, posts e identidad
+        run: python3 tools/check-built.py exampleSite/public
 
   resumen:
     name: "Resultado"

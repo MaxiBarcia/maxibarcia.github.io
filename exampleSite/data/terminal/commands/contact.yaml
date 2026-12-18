@@ -1,0 +1,18 @@
+name: contact
+label: Contact
+description: How to reach me
+quick: true
+weight: 50
+intro: Let's connect - open to new opportunities and security collaborations.
+email: maxibarcia@gmail.com
+links:
+  - label: GitHub
+    text: https://github.com/MaxiBarcia
+    url: https://github.com/MaxiBarcia
+  - label: LinkedIn
+    text: https://www.linkedin.com/in/maxib-sec/
+    url: https://www.linkedin.com/in/maxib-sec/
+  - label: Website
+    text: https://maxibarcia.com
+    url: https://maxibarcia.com
+outro: Drop me a line or run the commands above to explore more.
